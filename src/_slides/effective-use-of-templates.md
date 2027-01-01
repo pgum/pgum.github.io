@@ -3,7 +3,6 @@ layout: slides
 category: slides
 tags: [extra-processing, overproduction, waiting]
 objectives: [Purpose of using templates, Inspect your work, Automatize]
-title-image:
 key-points:
   - Templates aren't evil
   - Optimize most boring stuff

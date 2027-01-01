@@ -8,7 +8,6 @@ key-points:
   - Setting up workshop rules
   - Get input for discussion
   - Present prepared topics
-title-image:
 ---
 
 # Piotr Gumułka, MSc BA
@@ -99,10 +98,3 @@ Note:
 
     * During spare time list of topics can be tailored to group needs
     * "Types of waste" is introduction into mindset - mandatory
-
-
-[horizon]: ../imgs/dominik-lange-ZUvF7qEIcVI-unsplash.jpg "Photo by Dominik Lange on Unsplash https://unsplash.com/photos/ZUvF7qEIcVI"
-[piotr]: ../imgs/me/photo_rect_big.jpg "Piotr Gumulka"
-[common agreement]: ../imgs/cody-hiscox-Hp5Acad1H0k-unsplash.jpg "Photo by Cody Hiscox on Unsplash https://unsplash.com/photos/Hp5Acad1H0k"
-[backlog of needs]: ../imgs/thomas-kinto-y94LEl6ESWc-unsplash.jpg "Photo by Thomas Kinto on Unsplash https://unsplash.com/photos/y94LEl6ESWc"
-[topics]: ../imgs/inaki-del-olmo-NIJuEQw0RKg-unsplash.jpg "Photo by Iñaki del Olmo on Unsplash https://unsplash.com/photos/NIJuEQw0RKg"

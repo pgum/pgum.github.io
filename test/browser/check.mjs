@@ -197,7 +197,15 @@ async function smoke(width, height) {
   }
   await page.waitForFunction(() => window.Reveal?.isReady());
   const menu = page.locator('#slide-menu');
-  await page.locator('#menu-toggle').click();
+  const menuToggle = page.getByRole('button', {name: 'Slide menu'});
+  const icon = await menuToggle.locator('svg').boundingBox();
+  const counter = await page.locator('.slide-number').boundingBox();
+  const arrow = await page.locator('.navigate-right .controls-arrow').boundingBox();
+  assert(icon.x + icon.width <= counter.x && counter.x - icon.x < 64);
+  assert(Math.abs(icon.y + icon.height / 2 - counter.y - counter.height / 2) < 1);
+  assert(Math.abs(icon.height - arrow.height) < 1 && Math.abs(icon.y - arrow.y) < 1);
+  assert(Math.abs(width - arrow.x - arrow.width - icon.x) < 1);
+  await menuToggle.click();
   await menu.locator('[aria-current]').waitFor();
   assert.equal((await menu.boundingBox()).x, 0);
   await menu.locator('li a').nth(2).click();

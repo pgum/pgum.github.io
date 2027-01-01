@@ -6,8 +6,12 @@ layout: reveal
 <header class="masthead">
   {% include brand.html href='/notes/#slides' label='All presentations' %}
   <span class="deck-title">{{ page.title | escape }}</span>
-  <button id="menu-toggle" popovertarget="slide-menu" aria-keyshortcuts="M">Menu</button>
 </header>
+<button id="menu-toggle" popovertarget="slide-menu" aria-label="Slide menu" aria-keyshortcuts="M">
+  <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36">
+    <path d="M3 6h30 M3 18h30 M3 30h30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+</button>
 <div class="slides">
   <section class="slide cover">
     <p class="eyebrow">Presentation</p>

@@ -127,7 +127,6 @@ in `src/assets/favicon/` and `src/favicon.ico`.
 ### images
 
 * https://www.pxfuel.com/
-* https://unsplash.com/
 
 ### My modification to beautiful-jekyll
 

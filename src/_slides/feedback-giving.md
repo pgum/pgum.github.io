@@ -7,7 +7,6 @@ key-points:
   - Rational decision making process
   - Elements of successful setup
   - Getting most out of experiments results
-title-image:
 ---
 
 # Feedback giving

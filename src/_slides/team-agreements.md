@@ -3,7 +3,6 @@ layout: slides
 category: slides
 tags: [team building, introduction]
 key-points: [Organizational culture, Sharing good practices, Teambuilding]
-title-image:
 ---
 
 ## What agreements do we have?

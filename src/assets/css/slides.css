@@ -1,4 +1,5 @@
 .deck {
+  --deck-inset: 4vw;
   --ink: #f7faff;
   --muted: #c1d0e7;
   --accent: #90baff;
@@ -49,7 +50,7 @@
 
 .reveal .masthead {
   position: absolute;
-  inset: 2vh 4vw auto;
+  inset: 2vh var(--deck-inset) auto;
   display: flex;
   align-items: center;
   gap: 2vw;
@@ -58,8 +59,19 @@
   z-index: 20;
 }
 .deck-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#slide-menu button { margin-left: auto; }
+#menu-toggle {
+  position: absolute;
+  left: var(--deck-inset);
+  bottom: 22px;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
 #menu-toggle, #slide-menu button {
-  margin-left: auto;
   font: inherit;
   color: var(--accent);
   cursor: pointer;
@@ -67,16 +79,20 @@
   border: 0;
 }
 .reveal .controls, .reveal .progress { color: var(--accent); }
+.reveal .controls { right: var(--deck-inset); }
+/* Match the inset of the 36px menu icon inside its 44px button. */
+.reveal:not(.has-vertical-slides) .controls .navigate-right { right: 4px; }
 .reveal .slide-number {
-  left: 4vw;
+  left: calc(var(--deck-inset) + 48px);
   right: auto;
-  bottom: 3vh;
+  bottom: 22px;
+  padding: 0;
   background: transparent;
-  font: 18px var(--sans);
+  font: 18px/44px var(--sans);
   color: var(--muted);
 }
-.print-pdf .masthead { display: none; }
-@media print { .masthead { display: none !important; } }
+.print-pdf .masthead, .print-pdf #menu-toggle { display: none; }
+@media print { .masthead, #menu-toggle { display: none !important; } }
 @media (max-width: 640px) { .deck-title { display: none; } }
 
 #slide-menu {
@@ -123,7 +139,7 @@
   display: none;
   position: absolute;
   bottom: 26px;
-  right: 20px;
+  right: var(--deck-inset);
   z-index: 2;
   padding: 10px;
   font: 500 16px/24px var(--sans);

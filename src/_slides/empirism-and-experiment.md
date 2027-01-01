@@ -6,7 +6,6 @@ key-points:
  - Rational decision making process
  - Elements of successful setup
  - Getting most out of results
-title-image: /assets/img/thisisengineering-raeng-kiVBdtYILQc-unsplash.jpg
 readmore:
  - title: What is empirism
    href: https://study.com/academy/lesson/empiricism-definition-meaning-philosophy.html
@@ -123,9 +122,6 @@ Note:
 
 How much time does experiment need for it results to be adequate?
 
-[bg fit][krol_julian]
-
-
 ---
 
 ## Implementing change
@@ -190,7 +186,3 @@ Note:
 * What they tried and why
 * What methods were used
 * What was the outcomes
-
-Note: 
-
-[krol_julian]: https://i1.memy.pl/obrazki/2053349038_.jpg "https://memy.pl/mem_349038"
