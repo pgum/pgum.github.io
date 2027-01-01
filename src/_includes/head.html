@@ -61,7 +61,7 @@
 <link rel="manifest" href="/assets/site.webmanifest">
 
   {% if page.layout == "slides" %}
-    <meta name="theme-color" content="#0b162b">
+    <meta name="theme-color" content="{{ site.data.theme.dark.paper }}">
   {% endif %}
   {% if page.layout == "resume" %}
     <link rel="stylesheet" href="{{ '/assets/css/print/resume.css' | relative_url }}" media="print">

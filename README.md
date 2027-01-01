@@ -104,8 +104,10 @@ production sitemap, canonical URLs, RSS and structured data.
 
 ### Site logo
 
-The site and Reveal.js decks share `src/_includes/brand.html` and
-`src/assets/css/shared.css` for the wordmark, colors and fonts. The solid
+Edit the light, dark and slide palettes in `src/_data/theme.yml`. Jekyll
+uses them for CSS custom properties, the web manifest and the slide theme
+color. The site and Reveal.js decks share `src/_includes/brand.html` and
+`src/assets/css/shared.css` for the wordmark, fonts and focus styles. The solid
 blue terminal mark uses `src/assets/logo.png`. Browser and app icons live
 in `src/assets/favicon/` and `src/favicon.ico`.
 

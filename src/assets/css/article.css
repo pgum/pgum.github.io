@@ -1,13 +1,6 @@
-@import url("pygment_highlights.css");
-
-.article {
-  max-width: 780px;
-  margin-inline: auto;
-  padding-bottom: var(--space);
-  overflow-wrap: anywhere;
-}
+.article { max-width: 780px; margin-inline: auto; }
 .article .page-heading {
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--border);
   padding-bottom: 30px;
 }
 .article .eyebrow { flex-wrap: wrap; }
@@ -17,7 +10,7 @@
   font-size: clamp(32px, 4.4vw, 56px);
   text-wrap: balance;
 }
-.article .topics { margin-top: 24px; }
+.article .topics, .contents { margin-top: 24px; }
 
 .prose {
   margin-block: 36px var(--space);
@@ -34,16 +27,15 @@
 .prose h3 { font-size: clamp(20px, 1.7vw, 23px); }
 .prose h4 { font-size: 1.05em; }
 .prose h5, .prose h6 { font-size: .9em; }
-.prose strong { color: var(--ink); }
-.prose :is(ul, ol) { padding-left: 1.4em; }
+.prose :is(strong, code, pre) { color: var(--ink); }
+.prose :is(ul, ol), .contents ul { padding-left: 1.4em; }
 .prose li + li { margin-top: .35em; }
-.prose li::marker { color: var(--accent); }
 .prose blockquote {
   border-left: 3px solid var(--accent);
   margin: 1.5em 0;
   padding: .5em 1.25em;
 }
-.prose hr { margin-block: 2em; border: 0; border-top: 1px solid var(--line); }
+.prose hr { margin-block: 2em; border: 0; border-top: var(--border); }
 .prose img { max-width: 100%; height: auto; }
 .prose :is(pre, table) {
   display: block;
@@ -52,22 +44,17 @@
   margin-block: 1.2em;
 }
 .prose table { border-collapse: collapse; }
-.prose :is(th, td) { border: 1px solid var(--line); padding: .5em .8em; }
-.prose :is(code, pre) {
-  font-family: var(--mono);
-  color: var(--ink);
-}
-.prose .note-tag { font-family: var(--mono); }
+.prose :is(th, td) { border: var(--border); padding: .5em .8em; }
+.prose :is(code, pre, .note-tag) { font-family: var(--mono); }
 .prose .note-tag, .prose :not(pre) > code {
   padding: .12em .3em;
   border-radius: 4px;
   background: var(--tint);
   font-size: .9em;
 }
+.prose pre, .contents { border: var(--border); border-radius: 12px; }
 .prose pre {
   padding: clamp(14px, 2vw, 24px);
-  border: 1px solid var(--line);
-  border-radius: 12px;
   background: var(--code);
   font-size: 14px;
   line-height: 1.6;
@@ -81,7 +68,7 @@
   align-items: baseline;
   gap: 20px;
   padding-top: 24px;
-  border-top: 1px solid var(--line);
+  border-top: var(--border);
 }
 .article-links a:first-child { flex: none; }
 @media (max-width: 700px) {
@@ -90,14 +77,40 @@
 }
 
 .contents {
-  margin-top: 24px;
   padding: 14px 20px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
   background: var(--surface);
 }
-.contents summary { cursor: pointer; font-weight: 600; }
-.contents ul { padding-left: 1.4em; }
+.contents summary { font-weight: 600; }
 .contents .section-nav { padding: 0; margin-bottom: 0; list-style: none; }
 .section-nav ul { font-size: .94em; }
 .section-nav li + li { margin-top: .2em; }
+
+/* Rouge syntax highlighting */
+.highlight :is(.k, .o, .cp, .cs, .gs, .kc, .kd, .kp, .kr, .kt, .nc, .ne, .nf, .ow) { font-weight: bold; }
+.highlight :is(.c, .cm, .c1, .cs, .ge) { font-style: italic; }
+.highlight :is(.c, .cm, .cp, .c1, .cs, .gh, .go, .gu, .w, .bp) { color: var(--comment, #596677); }
+.highlight :is(.gp, .nn) { color: var(--comment, #555); }
+.highlight :is(.kt, .nc) { color: var(--type, #458); }
+.highlight :is(.gr, .gt) { color: var(--string, #a00); }
+.highlight :is(.ne, .nf) { color: var(--string, #900); }
+.highlight :is(.m, .na, .no, .nv, .mf, .mh, .mi, .mo, .vc, .vg, .vi, .il) { color: var(--number, #006c70); }
+.highlight :is(.s, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .s1) { color: var(--string, #d14); }
+.highlight .nb { color: var(--type, #00638a); }
+.highlight .ni { color: var(--string, purple); }
+.highlight .nt { color: var(--type, navy); }
+.highlight .sr { color: var(--number, #007024); }
+.highlight .ss { color: var(--string, #990073); }
+.highlight .err { color: #a61717; background-color: #e3d2d2; }
+.highlight :is(.gd, .gi, .gd .x, .gi .x) { color: black; }
+.highlight .gd { background-color: #fdd; }
+.highlight .gd .x { background-color: #faa; }
+.highlight .gi { background-color: #dfd; }
+.highlight .gi .x { background-color: #afa; }
+@media screen {
+  [data-theme="dark"] .highlight {
+    --comment: var(--muted);
+    --number: #78e2d4;
+    --type: var(--accent);
+    --string: #ffacc0;
+  }
+}

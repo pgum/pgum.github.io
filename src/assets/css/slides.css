@@ -11,13 +11,17 @@ hide_title_max_width: 640px
   --controls-bottom: 22px;
   --counter-gap: 4px;
   --back-link-space: 175px;
-  --ink: #f7faff;
-  --muted: #c1d0e7;
-  --accent: #90baff;
-  background: #0b162b;
+  --ink: {{ site.data.theme.dark.ink }};
+  --accent: {{ site.data.theme.dark.accent }};
+  {% for color in site.data.theme.slides -%}
+  --{{ color[0] }}: {{ color[1] }};
+  {% endfor -%}
+  background: {{ site.data.theme.dark.paper }};
 }
 
+.deck main { height: 100%; }
 .deck .reveal {
+  --focus-offset: 3px;
   color: var(--ink);
   font: 38px/1.32 var(--sans);
 }
@@ -39,23 +43,21 @@ hide_title_max_width: 640px
 
 .reveal h1 + h2 { font-size: 1.08em; color: var(--accent); }
 .reveal .cover h1 { font-size: 2.45em; max-width: 20ch; margin: .25em 0; }
-.reveal .cover span, .reveal li::marker { color: var(--accent); }
+.reveal li::marker { color: var(--accent); }
 .reveal .eyebrow {
-  color: var(--accent);
   font: bold .62em var(--mono);
-  text-transform: uppercase;
   letter-spacing: .14em;
 }
 .reveal .byline { color: var(--muted); }
-.reveal p + p, .reveal p + ul, .reveal p + ol { margin-top: .55em; }
+.reveal p + :is(p, ul, ol) { margin-top: .55em; }
 .reveal ul, .reveal ol { margin-left: 1.35em; }
 .reveal li { padding-left: .18em; margin-top: .22em; }
 .reveal li li { font-size: .9em; color: var(--muted); }
 .reveal strong { font-weight: 720; }
 .reveal em { font-style: italic; }
 .reveal pre { white-space: pre-wrap; font: .85em/1.35 var(--mono); }
-.reveal a:not(.brand) { color: var(--accent); text-decoration: none; }
-.reveal a:hover, .reveal a:focus-visible { text-decoration: underline; }
+.reveal a:not(.brand), #slide-menu a { color: var(--accent); text-decoration: none; }
+.reveal a:is(:hover, :focus-visible) { text-decoration: underline; }
 .reveal .agenda ol:has(li:nth-child({{ page.two_column_agenda_min_items }})) { columns: 2; column-gap: 2em; }
 .reveal .agenda li { break-inside: avoid; }
 
@@ -86,13 +88,7 @@ hide_title_max_width: 640px
   width: var(--control-icon-size);
   height: var(--control-icon-size);
 }
-#menu-toggle, #slide-menu button {
-  font: inherit;
-  color: var(--accent);
-  cursor: pointer;
-  background: transparent;
-  border: 0;
-}
+#menu-toggle, #slide-menu button { font: inherit; color: var(--accent); }
 .reveal .controls, .reveal .progress { color: var(--accent); }
 .reveal .controls { right: var(--deck-inset); }
 .reveal:not(.has-vertical-slides) .controls .navigate-right { right: var(--control-icon-inset); }
@@ -106,7 +102,7 @@ hide_title_max_width: 640px
   color: var(--muted);
 }
 .print-pdf .masthead, .print-pdf #menu-toggle { display: none; }
-@media print { .masthead, #menu-toggle { display: none !important; } }
+@media print { .masthead, #menu-toggle, #slide-menu { display: none !important; } }
 @media (max-width: {{ page.hide_title_max_width }}) { .deck-title { display: none; } }
 
 #slide-menu {
@@ -119,10 +115,10 @@ hide_title_max_width: 640px
   padding: 0 1.25rem 1.5rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: #101f39;
+  background: var(--surface);
   color: var(--ink);
   border: 0;
-  border-right: 1px solid #354969;
+  border-right: var(--border);
   box-shadow: 12px 0 36px #0004;
   font: 1.125rem/1.4 var(--sans);
 }
@@ -132,21 +128,18 @@ hide_title_max_width: 640px
   top: 0;
   padding: 1rem 0;
   background: inherit;
-  border-bottom: 1px solid #354969;
+  border-bottom: var(--border);
 }
 #slide-menu ol { padding-left: 2rem; }
 #slide-menu li::marker { color: var(--muted); }
 #slide-menu a {
   display: block;
   padding: .65rem;
-  color: var(--accent);
-  text-decoration: none;
   border-radius: .4rem;
   scroll-margin-top: 5rem;
 }
 #slide-menu li a { color: var(--ink); }
-#slide-menu a:hover, #slide-menu a[aria-current] { background: #233e66; }
-@media print { #slide-menu { display: none !important; } }
+#slide-menu a:hover, #slide-menu a[aria-current] { background: var(--tint); }
 
 .reveal .end .eyebrow { margin-top: 2em; }
 .reveal .back-to-slides {
@@ -162,10 +155,4 @@ hide_title_max_width: 640px
   .reveal:not(.overview):has(.end.present) .back-to-slides { display: block; }
   .reveal:has(.end.present) .controls .navigate-right { display: none; }
   .reveal:has(.end.present) .controls .navigate-left { right: var(--back-link-space); }
-}
-
-.deck main { height: 100%; }
-.deck .reveal :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
 }
