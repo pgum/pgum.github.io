@@ -45,7 +45,7 @@ uci set dhcp.@host[-1].mac=${MAC_ADDRESS_PREFIX}${COUNTER_HEX}
 uci commit dhcp
 /etc/init.d/dnsmasq restart
 ```
-with filling out the rest of the script for yourself :smile:  
+with filling out the rest of the script for yourself 😄
 
 What is more, we utilize `/etc/hosts` Windows file located in `%SystemRoot%\System32\drivers\etc\hosts`. Adding following lines will make our VMs recognizable by descriptive name instead of IP address:
 ```r

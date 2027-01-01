@@ -151,11 +151,9 @@ exclude:
   - code
 
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
   - jekyll-tagories
   - jekyll-toc
-  - jemoji
 
 
 # Beautiful Jekyll / Dean Attali
