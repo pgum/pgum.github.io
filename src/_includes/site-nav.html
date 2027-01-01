@@ -9,7 +9,6 @@
       {% for link in site.navbar-links %}
         <a href="{{ link[1] | relative_url }}"{% if current == link[1] %} aria-current="location"{% endif %}>{{ link[0] }}</a>
       {% endfor %}
-      <a href="/bober">Bober</a>
     </div>
   </div>
 </nav>
