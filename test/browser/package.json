@@ -3,8 +3,8 @@
   "private": true,
   "dependencies": {
     "axe-core": "4.14.1",
-    "lighthouse": "12.8.2",
+    "lighthouse": "13.9.1",
     "playwright-core": "1.55.0",
-    "serve-handler": "6.1.6"
+    "serve-handler": "6.1.8"
   }
 }

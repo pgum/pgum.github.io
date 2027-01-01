@@ -17,7 +17,7 @@ var opts = {
 
 io.on( 'connection', function( socket ) {
 	socket.on('multiplex-statechanged', function(data) {
-		if (typeof data.secret == 'undefined' || data.secret == null || data.secret === '') return;
+		if (!data || typeof data.secret !== 'string' || !data.secret) return;
 		if (createHash(data.secret) === data.socketId) {
 			data.secret = null;
 			socket.broadcast.emit(data.socketId, data);
@@ -43,15 +43,12 @@ app.get("/", function(req, res) {
 });
 
 app.get("/token", function(req,res) {
-	var ts = new Date().getTime();
-	var rand = Math.floor(Math.random()*9999999);
-	var secret = ts.toString() + rand.toString();
+	var secret = crypto.randomBytes(32).toString('hex');
 	res.send({secret: secret, socketId: createHash(secret)});
 });
 
 var createHash = function(secret) {
-	var cipher = crypto.createCipher('blowfish', secret);
-	return(cipher.final('hex'));
+	return crypto.createHash('sha256').update(secret).digest('hex');
 };
 
 // Actually listen
