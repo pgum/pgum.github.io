@@ -133,3 +133,9 @@
   .reveal:has(.end.present) .controls .navigate-right { display: none; }
   .reveal:has(.end.present) .controls .navigate-left { right: 175px; }
 }
+
+.deck main { height: 100%; }
+.deck .reveal :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}

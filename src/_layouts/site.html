@@ -15,7 +15,7 @@ common-js:
     {% include gtm_body.html %}
     <a class="skip" href="#{{ page.layout }}">Skip to content</a>
     {% include site-nav.html %}
-    <main id="{{ page.layout }}" class="wrap">
+    <main id="{{ page.layout }}" class="wrap" tabindex="-1">
       {{ content }}
     </main>
     {% if page.layout == 'resume' %}

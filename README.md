@@ -62,7 +62,7 @@ or `make release 1.2.3` to choose another increment or a specific newer version.
   `Note:` paragraph. Notes are hidden during projection but public in the HTML.
   Use arrows to navigate, M for the slide menu, O for overview, F for fullscreen, B to blank
   the screen and S for speaker view.
-- Regenerate `src/bober-demo.html` in the budget app repository.
+- Regenerate `src/bober.html` in the budget app repository.
 - Browser QA dependencies live in `test/browser/`. Update package.json and
   package-lock.json together. The Docker image installs them with `npm ci`.
 
@@ -73,18 +73,22 @@ external networking disabled. Chromium checks for page errors, failed local
 resources and horizontal overflow at 375×812, 768×1024 and 1440×900.
 The generated Bober demo is outside the test scope.
 
-Lighthouse 12.8.2 measured the following offline scores on 2026-12-31.
-Third-party scripts and fonts are unavailable during these runs. Use these
-scores for local comparisons only. Performance varies with machine load.
+The browser suite runs axe-core on the homepage, 404 page, Notes listing,
+articles with disclosures open and every slide in each deck. It also checks
+keyboard navigation, focus visibility and reduced motion. Automated checks
+still need manual review with assistive technology.
 
-| Page | Performance | Accessibility |
-| --- | ---: | ---: |
-| Home | 76 | 85 |
-| Notes | 81 | 86 |
-| Slides | 82 | 86 |
+Offline Lighthouse accessibility scores on 2027-01-01 were 100 for Home
+and 100 for Notes. External fonts and analytics were unavailable.
 
-All three pages need review for text contrast, heading order and links
-distinguished only by color. These findings do not block pull requests.
+### Search and sharing
+
+`src/_includes/metadata.html` builds canonical URLs, Open Graph and Twitter
+cards, plus Person and Article JSON-LD. Use `meta-description` for a custom
+description. Otherwise the lead, summary, subtitle or key points supply it.
+RSS uses the same descriptions. Set `share-img` and `share-img-alt` together
+to override the author portrait. Run `make tests-site` to validate the
+production sitemap, canonical URLs, RSS and structured data.
 
 ### Site logo
 
@@ -157,7 +161,6 @@ show-avatar | If you have an avatar configured in the `_config.yml` but you want
 image       | If you want to add a personalized image to your blog post that will show up next to the post's excerpt and on the post itself, use `image: /path/to/img`.
 share-img   | If you want to specify an image to use when sharing the page on Facebook or Twitter, then provide the image's full URL here.
 social-share | If you don't want to show buttons to share a blog post on social media, use `social-share: false` (this feature is turned on by default).
-use-site-title | If you want to use the site title rather than page title as HTML document title (ie. browser tab title), use `use-site-title: true`. When set, the document title will take the format `Site Title - Site Description` (eg. `My website - A virtual proof that name is awesome!`). By default, it will use `Page Title` if it exists, or `Site Title` otherwise.
 layout      | Defaults to `site` for standalone pages, `post` for notes and `slides` for presentations.
 js          | List of local JavaScript files to include in the page (eg. `/js/mypage.js`)
 ext-js      | List of external JavaScript files to include in the page (eg. `//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.2/underscore-min.js`). External JavaScript files that support [Subresource Integrity (SRI)](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) can be specified using the `href` and `sri` parameters eg.<br/>`href: "//code.jquery.com/jquery-3.1.1.min.js"`<br/>`sri: "sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8="`

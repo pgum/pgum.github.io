@@ -10,16 +10,16 @@ title: Project management checklist
 tags: ["project management", "checklist"]
 ---
 
-### Definitions
+## Definitions
 
 **Product** - an item produced by a process, meeting the requirements.  
 **meeting the requirements** - passing Acceptance Criteria associated with requirements.  
 **Release** - a finished Product that serves as a base for all client-facing versions.  
 **Clients** - Any team internal and external that uses released product that developers supposed to support.  
 
-### Areas to cover before getting to project management
+## Areas to cover before getting to project management
 
-#### Product
+### Product
 
 * Requirements
     * Are requirements immutable?
@@ -47,7 +47,7 @@ tags: ["project management", "checklist"]
     * Is the team responsible for their work?
     * What is delivery time to production?
 
-#### Project
+### Project
 
 * Scope Management
     * Is the project scope clearly defined and documented?
@@ -71,7 +71,7 @@ tags: ["project management", "checklist"]
     * Is there a process for product maintenance and support?
     * Are there documentation on product maintenance?
 
-#### Workgroup
+### Workgroup
 
 * Accountability
     * What is the workgroup structure?

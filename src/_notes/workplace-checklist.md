@@ -15,9 +15,9 @@ Making workplace better is a never ending process. Having a checklist of differe
 
 It's not a complete list, but it's a start. It's beneficial to create such list as a team- or company-wide activity to start a conversation about workplace. Like everything, it has to be adapted to your needs and situation. Some businesses may not have a need for some items, others may have a need for more.
 
-### Checklist
+## Checklist
 
-#### Office life
+### Office life
 
 *  There a place to talk together as a team.
 *  Furniture is ergonomic, comfortable and allows for movement.
@@ -29,7 +29,7 @@ It's not a complete list, but it's a start. It's beneficial to create such list 
 *  There is a place to relax and be alone when needed.
 *  Reasonably flexible working hours support work-life balance.
 
-#### Communication
+### Communication
 
 *  We treat each other with respect and kindness because we are all humans.
 *  We talk to each other in the team freely and openly.
@@ -41,7 +41,7 @@ It's not a complete list, but it's a start. It's beneficial to create such list 
 *  In general, we have "best practices" guides for reoccurring situations.
 *  We have a way to give feedback to each other and feel safe doing so.
 
-#### Team building
+### Team building
 
 *  Within our team, we share all required skills to deliver our project.
 *  We have fun working together as a team.
@@ -55,7 +55,7 @@ It's not a complete list, but it's a start. It's beneficial to create such list 
 *  Our team goals are achievable and measurable.
 *  We have sense of camaraderie in our team.
 
-#### Personal development
+### Personal development
 
 *  Learning is encouraged and supported by the company.
 *  There are opportunities to learn new skills in everyday work.
@@ -65,7 +65,7 @@ It's not a complete list, but it's a start. It's beneficial to create such list 
 *  My manager is helping me in my personal development.
 *  Career path is clear and transparent.
 
-#### Performance indicators
+### Performance indicators
 
 *  There are clear goals for the company.
 *  Performance indicators stems from company goals, and are suitable to the company.
@@ -74,7 +74,7 @@ It's not a complete list, but it's a start. It's beneficial to create such list 
 *  KPIs used to reason about the effectiveness of implemented changes.
 *  KPIs are not used to punish people.
 
-#### Feedback
+### Feedback
 
 *  We have a mindset of continuous improvement.
 *  We freely say what we appreciate in each other.
@@ -85,7 +85,7 @@ It's not a complete list, but it's a start. It's beneficial to create such list 
 *  There is no need to be afraid in trying different approaches in problem-solving, even if they fail.
 *  We want to be good people, not just good professionals.
 
-#### Mission objectives
+### Mission objectives
 
 *  I know what my everyday responsibilities are.
 *  My work contributes towards my teams objectives.

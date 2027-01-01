@@ -42,6 +42,10 @@ Reveal.initialize({
   history: true,
   transition: 'none',
   slideNumber: 'c/t',
-  keyboardCondition: event => !menu.matches(':popover-open') || event.keyCode === 77,
+  keyboardCondition(event) {
+    if (menu.matches(':popover-open')) return event.keyCode === 77;
+    // Leave native link and button activation to the browser.
+    return !(['Enter', ' '].includes(event.key) && event.target.closest('button, a'));
+  },
   keyboard: { 77: () => menu.togglePopover() }
 });

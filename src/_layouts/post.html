@@ -15,7 +15,7 @@ unique-css:
     {% capture contents %}{% toc %}{% endcapture %}
     {% include disclosure.html class="contents" overview="On this page" body=contents %}
   {% endif %}
-  <div class="prose">{{ content | inject_anchors }}</div>
+  <div class="prose">{{ content }}</div>
   {% if page.social-share %}{% include social-share.html %}{% endif %}
   <nav class="article-links" aria-label="More articles">
     <a href="{{ section_url }}">Back to Notes</a>

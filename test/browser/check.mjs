@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {readdirSync} from 'node:fs';
 import {createServer} from 'node:http';
 import handler from 'serve-handler';
 import {chromium} from 'playwright-core';
@@ -241,6 +242,59 @@ async function checkDecks() {
   await page.close();
 }
 
+async function checkAccessibility() {
+  const page = await browser.newPage({reducedMotion: 'reduce'});
+  page.setDefaultTimeout(6000);
+  const paths = ['/', '/404.html', '/notes/'];
+  for (const section of ['notes', 'slides']) {
+    for (const entry of readdirSync('/site/' + section, {withFileTypes: true})) {
+      if (entry.isDirectory()) paths.push('/' + section + '/' + entry.name + '/');
+    }
+  }
+
+  const violations = [];
+  for (const path of paths) {
+    await page.goto(origin + path);
+    if (path === '/') {
+      await page.keyboard.press('Tab');
+      await page.locator('.skip:focus-visible').waitFor();
+      await page.keyboard.press('Enter');
+      await page.locator('main:focus').waitFor();
+    }
+    if (path.startsWith('/slides/')) await page.waitForFunction(() => window.Reveal?.isReady());
+    await page.evaluate(() => document.querySelectorAll('details').forEach(el => el.open = true));
+    await page.addScriptTag({path: '/qa/node_modules/axe-core/axe.min.js'});
+    const findings = await page.evaluate(async () => {
+      const results = [];
+      const count = window.Reveal ? Reveal.getSlides().length : 1;
+      for (let i = 0; i < count; i++) {
+        if (window.Reveal) Reveal.slide(i);
+        const {violations} = await axe.run();
+        for (const {id, nodes} of violations) {
+          results.push({step: i + 1, id, target: nodes[0].target, reason: nodes[0].failureSummary});
+        }
+      }
+      return results;
+    });
+    if (findings.length) violations.push({path, findings});
+  }
+  assert.deepEqual(violations, []);
+  console.log('Accessibility checked on', paths.length, 'pages');
+
+  await page.goto(origin + '/slides/introduction/');
+  await page.waitForFunction(() => window.Reveal?.isReady());
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  const menuButton = page.locator('#menu-toggle');
+  assert(await menuButton.evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'));
+  await page.keyboard.press('Space');
+  await page.locator('#slide-menu a:focus').waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('#menu-toggle:focus').waitFor();
+  assert.equal(await page.locator('.controls .navigate-right').evaluate(el => getComputedStyle(el).transitionDuration), '0s');
+  await page.close();
+}
+
 async function checkResumePrint() {
   const page = await browser.newPage();
   await page.emulateMedia({media: 'print'});
@@ -275,6 +329,7 @@ try {
     for (const size of [[375, 812], [768, 1024], [1440, 900]]) errors.push(...await smoke(...size));
     assert.deepEqual(errors, []);
     await checkDecks();
+    await checkAccessibility();
   }
 } finally {
   await browser.close();

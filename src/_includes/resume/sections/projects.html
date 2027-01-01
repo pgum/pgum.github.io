@@ -8,7 +8,7 @@
     {% capture description %}
         {% if project.description %}<p>{{ project.description }}</p>{% endif %}
         {% if project.link %}
-          <a href="{{ project.link }}" target="_blank" rel="noopener">View project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="{{ project.link }}" target="_blank" rel="noopener" aria-label="View project — {{ project.title | escape }} (opens in a new tab)">View project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
         {% endif %}
     {% endcapture %}
     {% include disclosure.html overview=overview body=description %}

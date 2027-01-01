@@ -18,6 +18,8 @@ key-points:
 
 In this scenario we try to define a common goal for the team, and steps to achieve it. It's a good idea to do this exercise at the beginning of a new project, or when team is formed. It's also a good idea to repeat it from time to time, to check if team is still on track with established goals. By identyfing key components of goal state, team naturally gravitates towards discussion about current state, and what can be done to improve it, which is the point of this exercise.
 
+## Preparation
+
 ### Time and place
 * Around 1 hour long
 * Room to sit in circle

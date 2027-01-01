@@ -2,7 +2,7 @@
 {% assign contact = author.contact %}
 <header class="profile">
   {% if author.avatar %}
-    <img class="avatar" width="600" height="600" src="{{ author.avatar | prepend: '/assets/img/' | relative_url }}" alt="{{ author.name }}">
+    <img class="avatar" width="600" height="600" src="{{ author.avatar | prepend: '/assets/img/' | relative_url }}" alt="Portrait of {{ author.name | escape }}">
   {% endif %}
   <div class="intro">
     <p class="eyebrow">{{ page.role }}</p>

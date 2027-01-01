@@ -264,10 +264,10 @@ So after applying our export, we are able to do `kubectl get pods -A`. Depending
 
 ## Possible upgrades in the future
 
-* [ ] Divide this article into two parts - infrastructure setup and spray.
-* [ ] Write up how to set up DNS in your network
-* [ ] Write up how to set up OS install over the network
-* [ ] Write up procedure to set up infra on virtualbox
-* [ ] Write Hyper-V set up in terraform, write up how to set up providers
-* [ ] Compile terraform step into separate article
-* [ ] Dig into spraying more, try out more options, turn on more addons
+* Divide this article into two parts - infrastructure setup and spray.
+* Write up how to set up DNS in your network
+* Write up how to set up OS install over the network
+* Write up procedure to set up infra on virtualbox
+* Write Hyper-V set up in terraform, write up how to set up providers
+* Compile terraform step into separate article
+* Dig into spraying more, try out more options, turn on more addons

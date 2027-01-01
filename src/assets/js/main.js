@@ -29,21 +29,15 @@ function updateScroll() {
 updateScroll();
 window.addEventListener('scroll', updateScroll, {passive: true});
 topButton.addEventListener('click', () => {
+  navbar.querySelector('.brand').focus({preventScroll: true});
   window.scrollTo({top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
 });
 
-const header = document.querySelector('.intro-header[data-images]');
-if (header) {
-  const images = [JSON.parse(header.dataset.images)].flat();
-  const caption = header.querySelector('.img-desc');
-  function showImage() {
-    const image = images[Math.floor(Math.random() * images.length)];
-    const [path, description] = typeof image === 'string' ? [image, ''] : Object.entries(image)[0];
-    const src = new URL(path, location.origin).href;
-    header.style.backgroundImage = 'url(' + JSON.stringify(src) + ')';
-    caption.textContent = description;
-    caption.hidden = !description;
+// Only add tab stops where a keyboard user needs to scroll horizontally.
+const overflowObserver = new ResizeObserver(entries => {
+  for (const {target} of entries) {
+    if (target.scrollWidth > target.clientWidth) target.tabIndex = 0;
+    else target.removeAttribute('tabindex');
   }
-  if (images.length) showImage();
-  if (images.length > 1 && !reducedMotion.matches) setInterval(showImage, 7000);
-}
+});
+document.querySelectorAll('.prose pre, .prose table').forEach(element => overflowObserver.observe(element));

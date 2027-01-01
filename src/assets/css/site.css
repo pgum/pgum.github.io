@@ -13,7 +13,6 @@ body {
 .wrap { width: min(1100px, 88%); margin-inline: auto; }
 a { color: var(--accent); text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 .skip { position: absolute; top: -80px; padding: 8px; background: white; }
 .skip:focus { top: 0; z-index: 3; }
 h1, h2, h3, p { margin: 0; }

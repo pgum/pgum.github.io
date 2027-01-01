@@ -9,8 +9,10 @@ common-css:
   {% include head.html %}
   <body class="deck">
     {% include gtm_body.html %}
-    <main class="reveal" aria-label="Presentation">
-      {{ content }}
+    <main>
+      <div class="reveal" aria-label="Presentation">
+        {{ content }}
+      </div>
     </main>
     <nav id="slide-menu" popover aria-label="Slide navigation">
       <header>

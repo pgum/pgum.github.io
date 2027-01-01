@@ -179,13 +179,13 @@ Note:
 
 ## Importance of sharing
 
-#### Our work and results
+### Our work and results
 
 * Planned, Ongoing, Done
 * What have we done
 * Observations and lessons learned
 
-#### Others work and results
+### Others work and results
 
 * What they tried and why
 * What methods were used
