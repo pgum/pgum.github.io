@@ -38,8 +38,10 @@ prod: build ## Serve a local production snapshot without watching files
 	$(RUN) --service-ports -e JEKYLL_ENV=production jekyll $(JEKYLL) serve $(SITE) \
 		--host 0.0.0.0 --port $(PORT) --skip-initial-build --no-watch
 
-tests-site: build ## Build and validate HTML, links, tags and RSS
-	$(RUN) -T jekyll bundle exec ruby < test/site.rb
+EXTERNAL_LINKS ?= 1
+tests-site: build ## Validate site and warn on broken links (EXTERNAL_LINKS=0 for offline)
+	$(RUN) -T -v ./test:/site/test:ro jekyll bundle exec ruby test/link_checker_test.rb
+	$(RUN) -T -v ./test:/site/test:ro -e EXTERNAL_LINKS=$(EXTERNAL_LINKS) jekyll bundle exec ruby test/site.rb
 
 tests-plugins: setup ## Test custom Jekyll tags
 	$(RUN) -T jekyll bundle exec ruby < test/plugins.rb

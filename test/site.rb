@@ -5,6 +5,7 @@ require "uri"
 require "yaml"
 
 require "./src/_lib/site_domain"
+require_relative "link_checker"
 
 RSS_ARTICLE_LIMIT = YAML.safe_load_file("src/_config.yml").fetch("rss_article_limit")
 LEGACY_DEVOPS_PATH = "/devops/"
@@ -49,21 +50,10 @@ listed = pages.fetch("/notes/").css(".library-entry h2 a").map { |a| a["href"] }
 decks = pages.keys.grep(%r{^/slides/[^/]+/$})
 abort "Notes must list each article and deck once" unless listed.sort == (articles.keys + decks).sort
 abort "Unexpected standalone Slides listing" if pages.key?("/slides/")
-pages.each do |path, doc|
-  doc.css("a[href], img[src], script[src], link[href]").each do |node|
-    href = node["href"] || node["src"]
-    next if href.match?(%r{\A(?:[a-z][a-z0-9+.-]*:|//)}i) && !href.start_with?(origin + "/")
-    url = URI.join(origin + path, href)
-    next unless url.host == host
-    target = URI::DEFAULT_PARSER.unescape(url.path)
-    target += "/" if pages.key?(target + "/")
-    abort "#{path}: missing #{href}" unless File.exist?("_site#{target}")
-    next if url.fragment.to_s.empty? || url.fragment.start_with?("/")
-    fragment = URI::DEFAULT_PARSER.unescape(url.fragment)
-    next if target == "/notes/" && (categories + tags).include?(fragment)
-    abort "#{path}: missing anchor #{href}" unless pages.fetch(target).at_xpath("//*[@id=$id]", nil, id: fragment)
-  end
+summary = LinkChecker.new(pages, origin, categories, tags).check(online: ENV["EXTERNAL_LINKS"] != "0") do |message|
+  warn "Link warning: #{message}"
 end
+puts summary
 
 feed = Nokogiri::XML(File.read("_site/feed.xml")) { |config| config.strict.nonet }
 sitemap = Nokogiri::XML(File.read("_site/sitemap.xml")) { |config| config.strict.nonet }

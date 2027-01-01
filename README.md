@@ -17,7 +17,14 @@ Ruby 3.3 and installs the gems from the root lockfile inside Docker.
 | `make tests-browser` | Test navigation, filters, tags and slide controls in Chromium. |
 | `make resume-print` | Render the resume in Chromium and fail if it exceeds two A4 pages. Also runs in `make check`. |
 | `make lighthouse` | Report mobile performance and accessibility scores. |
-| `make tests-site` | Build and check HTML, local links, tag coverage, canonical URLs and RSS ordering. |
+| `make tests-site` | Build and check HTML, links, tag coverage, canonical URLs and RSS ordering. |
+
+`make check` and `make tests-site` warn about missing local pages, assets,
+anchors and external HTTP links. The checker follows redirects and checks
+each external URL once, ignoring external fragments. HTTP 404 and 410
+indicate broken links. Timeouts and access restrictions are reported as
+unverified. Link warnings alone do not fail the build. Use
+`make check EXTERNAL_LINKS=0` to skip outbound link requests.
 
 Open <http://127.0.0.1:4000/>. Make and Docker Compose share the default
 port in the tracked `.env` file. Keep secrets out of this file. Use `make dev PORT=4100` or
