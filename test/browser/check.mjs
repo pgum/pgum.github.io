@@ -137,6 +137,13 @@ async function smoke(width, height) {
   assert.equal(await tags.locator('option[value="devops"]').count(), 0);
   await page.locator('.note-filters a[href="#"]').click();
   await page.locator('.note-filters a[href="#"][aria-current]').waitFor();
+  await page.goto(origin + '/notes/#project-management');
+  await page.waitForFunction(() => document.querySelector('#note-tag').value === 'project-management');
+  assert(await visible.count() > 0);
+  assert.equal(await visible.count(), await visible.filter({has: page.locator('a[href="/notes/#project-management"]')}).count());
+  await page.goto(origin + '/notes/#tag-without-articles');
+  await page.locator('#no-results').waitFor();
+  assert.equal(await visible.count(), 0);
   const count = await cards.count();
   assert(count > 1);
   for (const hash of ['concepts', 'scenarios', '[', '']) {

@@ -49,7 +49,11 @@ pages.each do |path, doc|
     abort "#{path}: missing #{href}" unless File.exist?("_site#{target}")
     next if url.fragment.to_s.empty? || url.fragment.start_with?("/")
     fragment = URI::DEFAULT_PARSER.unescape(url.fragment)
-    next if target == "/notes/" && (categories + tags).include?(fragment)
+    if target == "/notes/"
+      next if (categories + tags).include?(fragment)
+      # Inline references can precede the first article with this tag.
+      next if node.classes.include?("note-tag") && fragment.match?(/\A[\p{L}\p{N}-]+\z/)
+    end
     abort "#{path}: missing anchor #{href}" unless pages.fetch(target).at_xpath("//*[@id=$id]", nil, id: fragment)
   end
 end

@@ -48,6 +48,11 @@ or `make release 1.2.3` to choose another increment or a specific newer version.
   note’s `category`, with a display `label` and Font Awesome solid `icon`.
   Articles live in `src/_notes/` at `/notes/<slug>/`. Decks stay in `src/_slides/`
   at `/slides/<slug>/` and appear under `/notes/#slides`.
+- Link to a tag in article prose with `#lean`, `#inspect&adapt` or
+  `#"project management"`. Readers see just the term. The link opens Notes
+  filtered by the tag slug, for example `/notes/#project-management`.
+  Keep using front matter `tags` to categorize the article itself. Use inline
+  code for a literal hashtag.
 - Notes articles use `post.html`. Set `toc: true` in front matter
   to add a collapsible table of contents. The indexes and articles share
   `page-heading.html` and `topic-links.html`.

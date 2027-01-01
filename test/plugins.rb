@@ -26,3 +26,20 @@ Dir.mktmpdir do |source|
   abort "Wrong line selection" unless selected.include?("\nfirst\nthird\n") && !selected.include?("sample.txt")
 end
 puts "Checked includes, snippet ranges, line selection and source URLs"
+
+require "./src/_plugins/note_links"
+markdown = <<~MD
+  Use #dupa and #"dupa cipa", (#inspect&adapt) and #lean.
+  Leave #1, C#, /page/#fragment, `#code` and [#existing](/) alone.
+
+      #shell
+MD
+html = Kramdown::Document.new(markdown, input: 'GFM').to_html
+result = Liquid::Template.parse("{{ html | note_links: '/notes/' }}").render!("html" => html)
+doc = Nokogiri::HTML5.fragment(result)
+abort "Lost text around note links: #{result}" unless doc.text.start_with?("Use dupa and dupa cipa, (inspect&adapt) and lean.")
+links = doc.css("a.note-tag").map { |link| [link.text, link["href"]] }
+expected = [["dupa", "/notes/#dupa"], ["dupa cipa", "/notes/#dupa-cipa"],
+            ["inspect&adapt", "/notes/#inspect-adapt"], ["lean", "/notes/#lean"]]
+abort "Unexpected note links: #{result}" unless links == expected && doc.css("a").size == 5
+puts "Checked inline note tag links"
