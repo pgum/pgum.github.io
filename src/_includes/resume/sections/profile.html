@@ -1,16 +1,23 @@
 {% assign author = site.author %}
-<div class="profile-container">
-
-    {% if author.avatar %}
-    <img class="avatar" src="{{ site.baseurl }}/assets/img/{{ author.avatar }}" alt="profile picture" />
-    {% endif %}
-
-    {% if author.name %}
-    <h1 class="name">{{ author.name }}</h1>
-    {% endif %}
-
-    {% if author.tagline %}
-    <h3 class="tagline">{{ author.tagline }}</h3>
-    {% endif %}
-
-</div><!--//profile-container-->
+{% assign contact = author.contact %}
+<header class="profile">
+  {% if author.avatar %}
+    <img class="avatar" width="600" height="600" src="{{ author.avatar | prepend: '/assets/img/' | relative_url }}" alt="{{ author.name }}">
+  {% endif %}
+  <div class="intro">
+    <p class="eyebrow">{{ page.role }}</p>
+    <h1>{{ author.name }}<span>.</span></h1>
+    <p class="lead">{{ page.intro }}</p>
+    <div class="actions">
+      <a class="primary" href="mailto:{{ contact.email }}"><i class="{{ site.data.socialnetworks.email.icon }}" aria-hidden="true"></i>Get in touch</a>
+      <a class="print-resume" href="#resume"><i class="fa-solid fa-print" aria-hidden="true"></i>Resume</a>
+      {% for network in site.data.socialnetworks %}
+        {% assign key = network[0] %}
+        {% unless contact[key] %}{% continue %}{% endunless %}
+        {% if key == "github" or key == "linkedin" %}
+          <a href="{{ network[1].baseURL }}{{ contact[key] }}"><i class="{{ network[1].icon }}" aria-hidden="true"></i>{{ network[1].name }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</header>

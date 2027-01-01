@@ -1,34 +1,25 @@
 ---
 common-css:
-  - "/assets/css/reveal.css"
-  - "/assets/css/lib/zenburn.css"
-
-unique-css:
-  path: "/assets/css/theme/pjg.css"
-  id: "theme"
-
-common-ext-css:
-  - "//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-
-common-googlefonts:
-  - "Lora:400,700,400italic,700italic"
-  - "Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800"
-
-common-js:
-  - "/assets/js/bootstrap.min.js"
+  - /assets/css/reveal.css
+  - /assets/css/shared.css
+  - /assets/css/slides.css
 ---
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <!-- Beautiful Jekyll | MIT license | Copyright Dean Attali 2016 -->
   {% include head.html %}
-  <body>
-    {% include reveal/intro_background.html %}
+  <body class="deck">
     {% include gtm_body.html %}
-
-    {{ content }}
-
+    <main class="reveal" aria-label="Presentation">
+      {{ content }}
+    </main>
+    <nav id="slide-menu" popover aria-label="Slide navigation">
+      <header>
+        <strong>Slides</strong>
+        <button popovertarget="slide-menu" popovertargetaction="hide">Close</button>
+      </header>
+      <ol></ol>
+      <a href="{{ '/notes/#slides' | relative_url }}">All presentations</a>
+    </nav>
     {% include reveal/body_scripts.html %}
-    {% include footer-scripts.html %}
   </body>
 </html>

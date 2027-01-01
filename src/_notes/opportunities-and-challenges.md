@@ -1,4 +1,11 @@
 ---
+date: 2020-03-01T21:36:59+01:00
+summary: >-
+  Use illustrated cards to explore how teammates see their work. Turn the discussion into agreements about how to work together.
+key-points:
+  - Set up the room and choose a deck of cards
+  - Guide a one-hour retrospective
+  - Record team agreements
 category: scenarios
 title: Opportunities and challenges
 tags: ["dixit", "team", "retro"]

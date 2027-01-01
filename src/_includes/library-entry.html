@@ -1,0 +1,26 @@
+{% assign post = include.post %}
+<article class="library-entry" data-category="{{ post.category | slugify }}">
+  <div class="entry-category">{% include category.html key=post.category %}</div>
+  <h2>
+    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}<span aria-hidden="true"></span></a>
+  </h2>
+  {% assign duration = post.scenario.duration | default: post.duration %}
+  {% assign audience = post.scenario.audience | default: post.audience %}
+  {% if duration or audience %}
+    <p>{% if duration %}{{ duration | escape }} min{% endif %}{% if duration and audience %} · {% endif %}{{ audience | escape }}</p>
+  {% endif %}
+  {% if post.key-points.size > 0 %}
+    <ul>
+      {% for point in post.key-points limit: site.max_keypoints %}
+        <li>{{ point }}</li>
+      {% endfor %}
+    </ul>
+  {% elsif post.summary %}
+    <p>{{ post.summary | escape }}</p>
+  {% else %}
+    <p>{{ post.content | strip_html | truncatewords: site.excerpt_length | escape }}</p>
+  {% endif %}
+  <div class="topics">
+    {% include topic-links.html tags=post.tags %}
+  </div>
+</article>

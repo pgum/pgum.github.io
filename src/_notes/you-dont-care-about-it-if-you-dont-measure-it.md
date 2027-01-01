@@ -1,4 +1,11 @@
 ---
+date: 2020-03-01T21:36:59+01:00
+summary: >-
+  What gets noticed shapes what the team acts on. Choose measures that help people make decisions and watch for signs of overmeasurement.
+key-points:
+  - Decide who should measure progress and why
+  - Quantify a process using practical examples
+  - Recognize when measurement becomes excessive
 category: concepts
 title: You care only about what you measure
 tags: ["lean", "waste", "inspect", "inspect&adapt"]

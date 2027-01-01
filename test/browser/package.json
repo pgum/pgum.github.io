@@ -1,0 +1,9 @@
+{
+  "name": "pgum-site-qa",
+  "private": true,
+  "dependencies": {
+    "lighthouse": "12.8.2",
+    "playwright-core": "1.55.0",
+    "serve-handler": "6.1.6"
+  }
+}

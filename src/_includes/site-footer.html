@@ -1,0 +1,13 @@
+<footer class="wrap">
+  <div class="footer-row">
+    <span>{{ site.author.name }} · {{ site.time | date: '%Y' }}</span>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    <a href="https://ko-fi.com/S6S11H353">Support me</a>
+    <a href="https://github.com/pgum/pgum.github.io/issues">Feedback</a>
+    <a href="https://github.com/pgum/pgum.github.io">Source</a>
+  </div>
+  {% if page.layout == 'resume' %}
+  <small>Based on <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+    and <a href="https://github.com/sharu725/online-cv">Online CV</a> by Xiaoying Riley and sharu725.</small>
+  {% endif %}
+</footer>

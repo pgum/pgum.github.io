@@ -1,0 +1,15 @@
+---
+layout: site
+unique-css:
+  path: /assets/css/library.css
+  id: library-style
+---
+{% assign items = site.notes | concat: site.slides %}
+{% capture label %}{{ items.size }} {{ page.unit }}{% endcapture %}
+{% include page-heading.html label=label %}
+{{ content }}
+<div class="library-list notes" data-columns="{{ site.listing_columns.notes }}">
+  {% for item in items %}
+    {% include library-entry.html post=item %}
+  {% endfor %}
+</div>

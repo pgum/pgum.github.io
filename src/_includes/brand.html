@@ -1,0 +1,4 @@
+<a class="brand" href="{{ include.href | relative_url }}"{% if include.label %} aria-label="{{ include.label | escape }}"{% endif %}>
+  <img src="{{ '/assets/logo.png' | relative_url }}" width="34" height="34" alt="">
+  {{ site.title | escape }}
+</a>

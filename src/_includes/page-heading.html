@@ -1,0 +1,8 @@
+<header class="page-heading">
+  <div class="eyebrow">{{ include.label }}</div>
+  <h1 id="{{ page.title | slugify }}">{{ page.title | escape }}<span>.</span></h1>
+  {% if page.subtitle %}<p class="lead">{{ page.subtitle | escape }}</p>{% endif %}
+  {% if page.tags.size > 0 %}
+    <div class="topics">{% include topic-links.html tags=page.tags %}</div>
+  {% endif %}
+</header>

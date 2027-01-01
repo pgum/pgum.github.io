@@ -1,4 +1,7 @@
 ---
+date: 2020-03-01T21:36:59+01:00
+summary: >-
+  A small group discusses a topic while the rest of the team listens. Participants rotate into the conversation so everyone can contribute.
 category: scenarios
 title: Fishbowl
 key-points:
@@ -6,7 +9,6 @@ key-points:
   - Enabling all participants to voice their opinions
 tags: [ "decision making", "inspect" ]
 ---
-# Fishbowl
 
 ## Goals
 

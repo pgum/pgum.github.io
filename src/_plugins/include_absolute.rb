@@ -110,7 +110,7 @@ MSG
 
         file = render_variable(context) || @file
         # strip leading and trailing quote's
-        file = file.gsub!(/\A'|'\Z/, '')
+        file = file.gsub(/\A'|'\Z/, '')
         validate_file_name(file)
 
         source = File.expand_path(context.registers[:site].config['source']).freeze

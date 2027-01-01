@@ -1,4 +1,7 @@
 ---
+date: 2020-03-01T21:36:59+01:00
+summary: >-
+  Lean manufacturing identifies eight kinds of waste. Use the same questions to spot where software work stalls or has to be repeated.
 category: concepts
 title: 8 types of wastes in manufacturing
 subtitle: How to spot wasteful activities in your work

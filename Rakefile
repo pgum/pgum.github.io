@@ -1,9 +1,8 @@
-task :build do
-  system "env LANG=\"en_US.UTF-8\" bundle exec jekyll build"
-end
-task :clean do 
-  system "env LANG=\"en_US.UTF-8\" bundle exec jekyll clean"
-end
-task :serve do 
-  system "env LANG=\"en_US.UTF-8\" bundle exec jekyll serve"
+%w[build clean serve].each do |command|
+  desc "Run Jekyll #{command} against the site in src/"
+  task command do
+    args = ["--source", "src", "--destination", "_site"]
+    args << "--disable-disk-cache" unless command == "clean"
+    sh "bundle", "exec", "jekyll", command, *args
+  end
 end

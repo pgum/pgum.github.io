@@ -1,0 +1,76 @@
+#library { padding-bottom: var(--space); overflow-wrap: anywhere; }
+.library-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.library-list[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.library-entry[hidden] { display: none; }
+.library-entry {
+  --inset: clamp(22px, 2.4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+.library-entry:has(h2 a:is(:hover, :focus-visible)) { border-color: var(--accent); }
+.library-entry h2 { font-size: clamp(20px, 1.8vw, 24px); margin: 0; }
+.library-entry h2 a { color: var(--ink); text-decoration: none; }
+.library-entry h2 a { display: flex; justify-content: space-between; gap: 20px; }
+.library-entry h2 a::before { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.library-entry h2 span {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  color: var(--accent);
+  margin: 7px 2px 0 0;
+}
+.library-entry h2 span::after {
+  content: '';
+  display: block;
+  width: 16px;
+  border-top: 2px solid;
+  transform-origin: right center;
+  transform: translate(-6px, -2px) rotate(-45deg);
+}
+.library-entry h2 a:hover { color: var(--accent); }
+.library-entry ul { padding-left: 1.1em; margin: 16px 0 0; }
+.library-entry li { padding-left: 4px; }
+.library-entry li::marker { color: var(--accent); }
+.library-entry p { margin-top: 12px; }
+.library-entry .topics { padding-top: 24px; margin-top: auto; }
+.entry-category {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+@media (max-width: 760px) {
+  .library-list[data-columns="2"] { grid-template-columns: minmax(0, 1fr); }
+  .library-list { gap: 16px; }
+}
+
+
+.note-filters { margin-bottom: 24px; }
+.note-filters a { padding: 8px 14px; }
+.note-filters [aria-current] { background: var(--accent); color: white; }
+@media (max-width: 430px) {
+  .note-filters { gap: 5px; }
+  .note-filters a { padding: 8px; font-size: 13px; }
+}
+
+#note-tag {
+  margin-left: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  color: var(--accent);
+  font-weight: 500;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  #note-tag { width: 100%; }
+}

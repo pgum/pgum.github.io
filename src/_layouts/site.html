@@ -1,0 +1,29 @@
+---
+common-ext-css:
+  - "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+common-css:
+  - /assets/css/scroll-to-top.css
+  - /assets/css/shared.css
+  - /assets/css/site.css
+common-js:
+  - /assets/js/main.js
+---
+<!doctype html>
+<html lang="en">
+  {% include head.html %}
+  <body>
+    {% include gtm_body.html %}
+    <a class="skip" href="#{{ page.layout }}">Skip to content</a>
+    {% include site-nav.html %}
+    <main id="{{ page.layout }}" class="wrap">
+      {{ content }}
+    </main>
+    {% if page.layout == 'resume' %}
+      {% include resume/print.html %}
+      <script type="module" src="{{ '/assets/js/resume-print.js' | relative_url }}"></script>
+    {% endif %}
+    {% include scroll-to-top.html %}
+    {% include site-footer.html %}
+    {% include footer-scripts.html %}
+  </body>
+</html>

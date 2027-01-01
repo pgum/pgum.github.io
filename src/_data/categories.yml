@@ -1,0 +1,15 @@
+checklists:
+  label: Checklists
+  icon: fa-list-check
+concepts:
+  label: Concepts
+  icon: fa-lightbulb
+devops:
+  label: DevOps
+  icon: fa-gears
+scenarios:
+  label: Scenarios
+  icon: fa-people-group
+slides:
+  label: Slides
+  icon: fa-person-chalkboard

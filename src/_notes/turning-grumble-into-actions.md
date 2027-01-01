@@ -1,4 +1,11 @@
 ---
+date: 2020-03-01T21:36:59+01:00
+summary: >-
+  A complaint can point to an unmet need. This retrospective helps the team name that need and decide what to do next.
+key-points:
+  - Express complaints constructively
+  - Identify the needs behind them
+  - Agree on actions and who will take them
 category: scenarios
 title: Turning grumble into actions
 subtitle: Turn grumpy cats into agents of change

@@ -1,0 +1,26 @@
+:root {
+  --ink: #122139;
+  --text: #42526a;
+  --muted: #596980;
+  --accent: #2655d9;
+  --line: #dce3ed;
+  --paper: #fcfdff;
+  --sans: -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+}
+
+a.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  color: var(--ink);
+  font: 750 clamp(17px, 2vw, 21px)/1.2 var(--sans);
+  letter-spacing: -.055em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+a.brand img {
+  width: 1.62em;
+  height: 1.62em;
+  margin: 0;
+}

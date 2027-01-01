@@ -1,9 +1,11 @@
 ---
-layout: base
+layout: site
+unique-css:
+  path: /assets/css/resume.css
+  id: resume-style
 ---
-  <div class="wrapper" id="resume">
-    {% include resume/sidebar.html %}
-    <div class="main-wrapper">
-        {{ content }}
-    </div>
-  </div>
+{% include resume/sections/profile.html %}
+<div class="columns">
+  <div>{{ content }}</div>
+  {% include resume/sidebar.html %}
+</div>

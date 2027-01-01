@@ -122,7 +122,7 @@ module Jekyll
     def filter_lines(block_of_code,from,to,lines)
       block_of_code = block_of_code[from..to] if from && to
       block_of_code = block_of_code.select.with_index { |_, i| lines.include?(i) } if lines
-      block_of_code = block_of_code.join if block_of_code
+      block_of_code = block_of_code.join("\n") if block_of_code
       return "" if block_of_code.nil?
       return block_of_code
     end
@@ -144,7 +144,7 @@ module Jekyll
       from,to,lines = get_lines(context,type)
       file_path = make_full_pathname(context,type)
       source = "{% include_absolute '#{file_path}' %}"
-      block_of_code = Liquid::Template.parse(source).render(context).split("\n")
+      block_of_code = Liquid::Template.parse(source).render(context).lines(chomp: true)
       return filter_lines(block_of_code,from,to,lines)
     end
 

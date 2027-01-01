@@ -1,0 +1,15 @@
+{% assign current = page.listing | default: page.collection %}
+<nav class="navbar" aria-label="Main">
+  <div class="wrap">
+    {% include brand.html href='/' %}
+    <button class="navbar-toggle" aria-controls="main-navbar" aria-expanded="false">Menu</button>
+    <div id="main-navbar">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/notes' | relative_url }}"{% if current == 'notes' %} aria-current="location"{% endif %}>Notes</a>
+      {% for link in site.navbar-links %}
+        <a href="{{ link[1] | relative_url }}"{% if current == link[1] %} aria-current="location"{% endif %}>{{ link[0] }}</a>
+      {% endfor %}
+      <a href="/bober">Bober</a>
+    </div>
+  </div>
+</nav>

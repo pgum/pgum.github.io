@@ -1,28 +1,33 @@
 ---
-layout: base
+layout: site
+unique-css:
+  path: /assets/css/article.css
+  id: article-style
 ---
-
-{% include header.html type="post" %}
-
-<div class="container">
-  <div class="row">
-    <div class="{{ site.data.theme.sizing.row_style}}">
-      <article role="main" class="blog-post">
-        {{ content }}
-      </article>
-
-      {% if page.tags.size > 0 %}
-        <div class="blog-tags">
-          Tags:
-          {% for tag in page.tags %}
-            <a href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
-          {% endfor %}
-        </div>
+{% assign section_url = '/notes/' | relative_url %}
+{% capture label %}
+  <a href="{{ section_url }}">Notes</a>
+  / <a href="{{ section_url }}#{{ page.category }}">{% include category.html key=page.category %}</a>
+{% endcapture %}
+<article class="article">
+  {% include page-heading.html label=label %}
+  {% if page.toc %}
+    {% capture contents %}{% toc %}{% endcapture %}
+    {% include disclosure.html class="contents" overview="On this page" body=contents %}
+  {% endif %}
+  <div class="prose">{{ content | inject_anchors }}</div>
+  {% if page.social-share %}{% include social-share.html %}{% endif %}
+  <nav class="article-links" aria-label="More articles">
+    <a href="{{ section_url }}">Back to Notes</a>
+    {% assign related = site.notes | where: "category", page.category %}
+    {% for note in related %}
+      {% if note.url == page.url %}
+        {% assign next_note = related[forloop.index] %}
+        {% break %}
       {% endif %}
-
-      {% if page.social-share %}
-        {% include social-share.html %}
-      {% endif %}
-    </div>
-  </div>
-</div>
+    {% endfor %}
+    {% if next_note %}
+      <a href="{{ next_note.url | relative_url }}">Next · {{ next_note.title | escape }}</a>
+    {% endif %}
+  </nav>
+</article>

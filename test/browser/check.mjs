@@ -1,0 +1,282 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createServer} from 'node:http';
+import handler from 'serve-handler';
+import {chromium} from 'playwright-core';
+
+const origin = 'http://127.0.0.1:8080';
+const server = createServer((req, res) => handler(req, res, {public: '/site'}));
+server.listen(8080, '127.0.0.1');
+const browser = await chromium.launch({
+  executablePath: '/usr/bin/chromium',
+  args: ['--remote-debugging-port=9222', '--disable-dev-shm-usage']
+});
+
+async function smoke(width, height) {
+  const page = await browser.newPage({viewport: {width, height}, isMobile: width < 1000, hasTouch: width < 1000});
+  page.setDefaultTimeout(6000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', r => {
+    if (r.url().startsWith(origin) && r.status() >= 400) errors.push(r.url());
+  });
+  async function layout() {
+    await page.waitForLoadState('load');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    if (overflow > 1) errors.push(page.url() + ' overflow ' + overflow + 'px');
+  }
+  async function checkColumns() {
+    const list = page.locator('.library-list');
+    const configured = Number(await list.getAttribute('data-columns'));
+    assert([1, 2].includes(configured));
+    const actual = await list.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    assert.equal(actual, width <= 760 ? 1 : configured);
+  }
+  await page.goto(origin);
+  await page.locator('#resume').waitFor();
+  await layout();
+  assert.equal(await page.locator('img:not(.brand img)').count(), 1);
+  assert(await page.locator('.brand img').evaluate(img => img.naturalWidth === 96));
+  assert(await page.locator('.avatar').evaluate(img => img.naturalWidth > 0));
+  for (const prefix of ['mailto:', 'tel:', 'https://github.com/', 'https://linkedin.com/in/']) {
+    assert(await page.locator(`#contact a[href^="${prefix}"]`).count(), prefix);
+  }
+  const printLink = page.getByRole('link', {name: 'Resume', exact: true});
+  await page.evaluate(() => {
+    window.printCalls = 0;
+    window.print = () => window.printCalls++;
+  });
+  assert(await printLink.evaluate(link => link.matches('.profile .actions a')));
+  assert(await page.locator('.actions a[href^="https://linkedin.com/in/"]').isVisible());
+  assert.equal(await page.locator('.navbar .print-resume').count(), 0);
+  await printLink.click();
+  assert.equal(await page.evaluate(() => window.printCalls), 1);
+  const cv = page.locator('.print-cv');
+  assert(await cv.isHidden());
+  const main = await page.locator('.summary-section .summary p').first().textContent();
+  assert.equal(await cv.locator('.role + p').textContent(), main);
+  assert.equal(await cv.locator('.role ~ p:not(.technologies)').count(), 1);
+  await page.emulateMedia({media: 'print'});
+  assert(await cv.isVisible());
+  assert(await page.locator('#resume').isHidden());
+  assert.equal(await cv.locator('.position').count(), await page.locator('#experience .disclosure').count());
+  await page.emulateMedia({media: 'screen'});
+  for (const entry of await page.locator('#experience .disclosure').all()) {
+    const preview = entry.locator('.entry-summary');
+    assert(await preview.isVisible());
+    assert.match(await preview.innerText(), /[.!?]\s+.+[.!?]/);
+    assert.equal(await entry.locator('li:visible').count(), 0);
+  }
+  const projects = page.locator('#projects details');
+  assert.equal(await projects.count(), await cv.locator('.activity').count());
+  for (const project of await projects.all()) {
+    const summary = project.locator('summary');
+    assert(await project.locator('.details').isHidden());
+    assert(await summary.getByText('Read more').isVisible());
+    await summary.press('Enter');
+    assert(await summary.getByText('Show less').isVisible());
+    assert(await project.locator('.details').isVisible());
+    await summary.press('Enter');
+    assert(await project.locator('.details').isHidden());
+  }
+  assert.equal(await page.locator('#experience .overview .disclosure-action').count(), 0);
+  const job = page.locator('#experience details').first();
+  await job.getByText('Read more', {exact: true}).click();
+  assert(await job.locator('.details').isVisible());
+  await layout();
+  await job.getByText('Show less', {exact: true}).click();
+  assert(await job.locator('.details').isHidden());
+  const toggle = page.locator('.navbar-toggle');
+  if (await toggle.isVisible()) {
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    await page.keyboard.press('Escape');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    await toggle.click();
+  }
+  await page.locator('#main-navbar a[href="/notes"]').click();
+  await page.waitForURL(/\/notes\/?$/);
+  await layout();
+  await checkColumns();
+  await page.locator('.library-entry h2 a').first().click();
+  await page.locator('.article .prose').waitFor();
+  await layout();
+  await page.locator('.article-links a').first().click();
+  await page.waitForURL(/\/notes\/$/);
+  const cards = page.locator('.library-entry');
+  assert.equal(await cards.locator('details').count(), 0);
+  assert(await cards.first().locator('li').first().isVisible());
+  await page.locator('.note-filters a[href="#checklists"]').click();
+  await page.locator('.note-filters a[href="#checklists"][aria-current]').waitFor();
+  assert.equal(await page.locator('.library-entry:visible:not([data-category="checklists"])').count(), 0);
+  await page.locator('.note-filters a[href="#"]').click();
+  const tags = page.locator('#note-tag');
+  await tags.selectOption('lean');
+  await page.waitForURL(/\/notes\/#lean$/);
+  const lean = tags.locator('option[value="lean"]');
+  const leanCount = await page.locator('.library-entry:has(a[href="/notes/#lean"])').count();
+  assert.equal(await lean.textContent(), String(leanCount).padStart(3, '\u00a0') + ' | lean');
+  await page.locator('.note-filters a[href="#concepts"]').click();
+  await page.locator('.note-filters a[href="#concepts"][aria-current]').waitFor();
+  assert.equal(await tags.inputValue(), '');
+  await tags.selectOption('lean');
+  await page.waitForURL(/#concepts#lean$/);
+  await page.reload();
+  await page.locator('.note-filters a[href="#concepts"][aria-current]').waitFor();
+  assert.equal(await tags.inputValue(), 'lean');
+  const visible = page.locator('.library-entry:visible');
+  assert(await visible.count() > 0);
+  assert.equal(await visible.count(), await page.locator('.library-entry[data-category="concepts"]:has(a[href="/notes/#lean"])').count());
+  assert.equal(parseInt(await lean.textContent(), 10), await visible.count());
+  await page.locator('.note-filters a[href="#slides"]').click();
+  await page.locator('.note-filters a[href="#slides"][aria-current]').waitFor();
+  assert.equal(await tags.inputValue(), '');
+  await page.goBack();
+  await page.waitForFunction(() => document.querySelector('#note-tag').value === 'lean');
+  assert.equal(await tags.locator('option[value="devops"]').count(), 0);
+  await page.locator('.note-filters a[href="#"]').click();
+  await page.locator('.note-filters a[href="#"][aria-current]').waitFor();
+  const count = await cards.count();
+  assert(count > 1);
+  for (const hash of ['concepts', 'scenarios', '[', '']) {
+    await page.evaluate(value => location.hash = value, hash);
+    await page.waitForFunction(() => {
+      const cards = [...document.querySelectorAll('.library-entry')];
+      const category = location.hash.slice(1);
+      const active = cards.some(c => c.dataset.category === category);
+      return cards.every(c => Boolean(c.offsetWidth) === (!active || c.dataset.category === category));
+    });
+  }
+  await page.locator('.library-entry .topics a[href="/notes/#inspect-adapt"]').first().click();
+  await page.waitForFunction(() => document.querySelector('#note-tag').value === 'inspect-adapt');
+  await layout();
+  await page.locator('.note-filters a[href="#"]').click();
+  await page.waitForFunction(() => !document.querySelector('#note-tag').value);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.locator('#scroll-to-top-button').click();
+  await page.waitForFunction(() => window.scrollY === 0);
+  await page.goto(origin + '/notes/1-preparation/');
+  await layout();
+  await page.locator('.contents').getByText('Read more').click();
+  await page.emulateMedia({media: 'print'});
+  assert(await page.locator('.contents .disclosure-action').isHidden());
+  await page.emulateMedia({media: 'screen'});
+  await page.locator('#toc a').first().click();
+  await page.locator('.prose :target').waitFor();
+  assert(await page.locator('.prose pre').count() > 0);
+  await layout();
+  for (const [category, section] of [['devops', 'notes'], ['slides', 'slides']]) {
+    await page.goto(origin + '/notes/#' + category);
+    const filter = page.locator(`.note-filters a[href="#${category}"][aria-current]`);
+    await filter.waitFor();
+    assert.equal(await page.locator(`.library-entry:visible:not([data-category="${category}"])`).count(), 0);
+    await layout();
+    const current = page.locator('#main-navbar [aria-current]');
+    assert.equal(await current.getAttribute('href'), '/notes');
+    const entries = page.locator('.library-entry:visible');
+    assert(await entries.count() > 1);
+    const first = entries.first();
+    const tag = first.locator('.topics a').first();
+    const target = await tag.getAttribute('href');
+    await tag.click();
+    await page.waitForURL(origin + target);
+    await page.waitForFunction(() => document.querySelector('#note-tag').value === location.hash.slice(1));
+    await page.goBack();
+    await filter.waitFor();
+    await first.locator('h2 a').click();
+    await page.waitForURL(new RegExp('/' + section + '/.+'));
+    await layout();
+  }
+  await page.waitForFunction(() => window.Reveal?.isReady());
+  const menu = page.locator('#slide-menu');
+  await page.locator('#menu-toggle').click();
+  await menu.locator('[aria-current]').waitFor();
+  assert.equal((await menu.boundingBox()).x, 0);
+  await menu.locator('li a').nth(2).click();
+  await menu.waitFor({state: 'hidden'});
+  assert.equal(await page.evaluate(() => Reveal.getIndices().h), 2);
+  await page.keyboard.press('m');
+  await menu.waitFor();
+  await page.keyboard.press('Escape');
+  await menu.waitFor({state: 'hidden'});
+  assert.equal(await page.evaluate(() => Reveal.isOverview()), false);
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(() => Reveal.getIndices().h === 3);
+  await page.keyboard.press('End');
+  await page.locator('section.end.present').waitFor();
+  const back = page.locator('.back-to-slides');
+  await back.waitFor();
+  assert.equal(await page.locator('.controls .navigate-right').isVisible(), false);
+  const prev = await page.locator('.controls .navigate-left').boundingBox();
+  assert(prev.x + prev.width <= (await back.boundingBox()).x);
+  await back.click();
+  await page.locator('.note-filters a[href="#slides"][aria-current]').waitFor();
+  await page.close();
+  console.log(width, height, errors);
+  return errors;
+}
+
+async function checkDecks() {
+  const page = await browser.newPage();
+  await page.goto(origin + '/notes/#slides');
+  assert.equal(await page.locator('body.deck').count(), 0);
+  const links = await page.locator('.library-entry[data-category="slides"] h2 a').evaluateAll(nodes => nodes.map(a => a.href));
+  assert(links.length > 0);
+  for (const href of links) {
+    await page.goto(href);
+    await page.waitForFunction(() => window.Reveal?.isReady());
+    for (const width of [1280, 960]) {
+      await page.setViewportSize({width, height: 720});
+      const overflow = await page.evaluate(() => {
+        Reveal.layout();
+        const {width, height} = Reveal.getConfig();
+        return Reveal.getSlides().flatMap((slide, i) => {
+          Reveal.slide(i);
+          return slide.scrollHeight > height + 1 || slide.scrollWidth > width + 1 ? [i] : [];
+        });
+      });
+      assert.deepEqual(overflow, [], href + ' at ' + width);
+    }
+  }
+  await page.close();
+}
+
+async function checkResumePrint() {
+  const page = await browser.newPage();
+  await page.emulateMedia({media: 'print'});
+  await page.goto(origin);
+  assert(await page.locator('.print-cv .position').first().isVisible(), 'Missing printable experience');
+  assert(await page.locator('#resume').isHidden(), 'Screen resume is visible in print');
+  await page.evaluate(() => document.fonts.ready);
+  const pdf = await page.pdf({format: 'A4', preferCSSPageSize: true});
+  const info = execFileSync('pdfinfo', ['-'], {input: pdf, encoding: 'utf8'});
+  const pages = Number(info.match(/^Pages:\s+(\d+)/m)?.[1]);
+  assert(pages > 0, 'Unable to count resume pages');
+  console.log(`Resume print: ${pages} A4 page(s), maximum 2`);
+  assert(pages <= 2, `Resume exceeds the two-page limit by ${pages - 2}`);
+  await page.close();
+}
+
+try {
+  if (process.argv.includes('--resume-print')) {
+    await checkResumePrint();
+  } else if (process.argv.includes('--audit')) {
+    const {default: lighthouse} = await import('lighthouse');
+    for (const path of ['/', '/notes/']) {
+      const {lhr} = await lighthouse(origin + path, {
+        port: 9222, onlyCategories: ['performance', 'accessibility']
+      });
+      const {performance, accessibility} = lhr.categories;
+      console.log(path, 'performance', performance.score, 'accessibility', accessibility.score);
+      console.log(accessibility.auditRefs.filter(a => lhr.audits[a.id].score === 0).map(a => a.id));
+    }
+  } else {
+    const errors = [];
+    for (const size of [[375, 812], [768, 1024], [1440, 900]]) errors.push(...await smoke(...size));
+    assert.deepEqual(errors, []);
+    await checkDecks();
+  }
+} finally {
+  await browser.close();
+  server.close();
+}

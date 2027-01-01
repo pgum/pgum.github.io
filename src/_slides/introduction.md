@@ -13,7 +13,7 @@ title-image:
 
 # Piotr Gumułka, MSc BA
 
-* pjgumuka@gmail.com pgum.github.io
+* {{ site.author.contact.email }} pgum.github.io
 * 5 years of DevOps
 * 5 years of SM experience, some PO
 * Certificates: *CSP SM, CSP PO, CSM, CSPO*  
@@ -84,15 +84,11 @@ Note:
 
 # List of Topics
 
-<style scoped>  
-    section { font-size: 16pt; }  
-</style>
-
 1. [**Types of waste**](/slides/types-of-waste)
 2. [Empirism and experiment](/slides/empirism-and-experiment)
 3. [Inspect & Adapt feedback loop](/slides/inspect-and-adapt-feedback-loop)
-4. [Effective communication](/slides/effective-communication)
-5. [Feedback giving](s/lides/feedback-giving)
+4. Effective communication
+5. [Feedback giving](/slides/feedback-giving)
 6. [Team Agreements](/slides/team-agreements)
 7. [Synergy between roles](/slides/synergy-between-roles)
 8. [Planning and refinement](/slides/planning-and-refinement)
@@ -100,6 +96,7 @@ Note:
 10. [Effective use of Templates](/slides/effective-use-of-templates)
 
 Note:
+
     * During spare time list of topics can be tailored to group needs
     * "Types of waste" is introduction into mindset - mandatory
 

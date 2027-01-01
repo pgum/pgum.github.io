@@ -1,4 +1,11 @@
 ---
+date: 2020-03-01T21:36:59+01:00
+summary: >-
+  How well does your workplace support the people in it? Adapt this checklist with your team and revisit it as your needs change.
+key-points:
+  - Office life, communication and team building
+  - Personal development and feedback
+  - Performance indicators and mission objectives
 category: checklists
 title: Workplace checklist
 tags: ["workplace", "office", "checklist"]

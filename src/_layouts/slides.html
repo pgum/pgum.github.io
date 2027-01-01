@@ -1,21 +1,56 @@
 ---
 layout: reveal
 ---
-<!-- slide deck -->
-<div class="reveal">
-  <div class="slides">
-    {% include reveal/sections/title.html %}
-    {% include reveal/sections/objectives.html %}
-    {% include reveal/sections/toc.html %}
-    <section data-markdown data-separator="^\n<hr />$" data-vertical="^\n--\n$" data-notes="^<p>Note:</p>">
-      <script type="text/template">
-        {{ content }}
-      </script>
+{% assign sections = content | deck_sections %}
+{% assign goals = page.objectives | default: page.key-points %}
+<header class="masthead">
+  {% include brand.html href='/notes/#slides' label='All presentations' %}
+  <span class="deck-title">{{ page.title | escape }}</span>
+  <button id="menu-toggle" popovertarget="slide-menu" aria-keyshortcuts="M">Menu</button>
+</header>
+<div class="slides">
+  <section class="slide cover">
+    <p class="eyebrow">Presentation</p>
+    <h1>{{ page.title | escape }}<span>.</span></h1>
+    <p class="byline">{{ site.author.name }}</p>
+  </section>
+  {% if goals.size > 0 %}
+    <section class="slide">
+      <h2>Objectives</h2>
+      <ul>{% for goal in goals %}<li>{{ goal | escape }}</li>{% endfor %}</ul>
     </section>
-    {% if page.readmore %}
-      {% include reveal/sections/readmore.html %}
-    {% endif %}
-    {% include reveal/sections/back.html %}
-  </div>
+  {% endif %}
+  {% assign offset = 2 %}
+  {% if goals.size > 0 %}{% assign offset = 3 %}{% endif %}
+  <section class="slide agenda">
+    <h2>Agenda</h2>
+    <ol>
+      {% for part in sections %}
+        <li><a href="#/{{ forloop.index0 | plus: offset }}">{{ part.heading | default: 'Discussion' | escape }}</a></li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% for part in sections %}
+    <section class="slide">
+      {{ part.body }}
+      {% assign notes = part.notes | strip %}
+      {% if notes != empty %}<aside class="notes">{{ notes }}</aside>{% endif %}
+    </section>
+  {% endfor %}
+  {% if page.readmore.size > 0 %}
+    <section class="slide">
+      <h2>Read more</h2>
+      <ul>
+        {% for item in page.readmore %}
+          <li><a href="{{ item.href | escape }}">{{ item.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  <section class="slide cover end">
+    <h1>Thank you<span>.</span></h1>
+    <p class="byline">{{ site.author.name | escape }}</p>
+    <p class="eyebrow">Q&amp;A time</p>
+  </section>
 </div>
-<!-- // slide deck -->
+<a class="back-to-slides" href="{{ '/notes/#slides' | relative_url }}">Back to Slides</a>

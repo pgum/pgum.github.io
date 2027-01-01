@@ -9,26 +9,26 @@ languages:
 interests:
   title: Interests
   info:
+    - item: Philosophy (Bachelor of Philosophy)
     - item: Game of Go
       link: https://www.europeangodatabase.eu/EGD/Player_Card.php?&key=15849295
-    - item: Philosophy (Bachelor of Philosophy)
     - item: Music Production
       link: https://www.youtube.com/@TurtleCalledCalmie
     - item: Frank Herbert's Dune
 
 description: |
   My name is Piotr Jacek Gumulka. I help projects, teams and individuals find the way to achieve their business objectives.  
-  I am DevOps engineer, servant leader, university lecturer and public speaker open to new challenges.
+  I am DevOps engineer, servant leader. From time to time I dabble with university lectures and public speaking. Open to new challenges.
 
 career-profile:
     title: Career Profile
-    summary: |
-      I specialize in automating processes and providing educational support to both teams and individuals, removing impediments and enabling us to achieve business objectives more efficiently while focusing on what truly matters. 
-      As a skilled DevOps engineer, I am proficient in maintaining, transforming, and optimizing critical systems and processes within the production pipeline. 
-      With 5 years of experience as a servant leader, I do my best at removing obstacles, leading teams, and coaching individuals. 
-      Additionally, my background as a university lecturer and public speaker demonstrates my eagerness to learn new technologies and embrace challenges. 
-      
-      I am currently seeking a position where I can leverage my expertise to automate and enhance the user experience, making their lives easier. 
+    main: |
+      DevOps engineer and servant leader with 5 years of experience optimizing production pipelines, 
+      automating processes, and removing impediments to drive business efficiency. A former university lecturer and public speaker, 
+      I excel at coaching teams and adopting new technologies. I am seeking a role where I can leverage my automation expertise 
+      and mentorship skills to enhance user experience and streamline project execution.
+    pitch: |
+      I am currently seeking a position where I can leverage my expertise to automate and enhance the user experience, making their lives easier.
       I am confident in my ability to identify areas for improvement and share my knowledge and experience to ensure a smoother project execution.
 
 education:
@@ -44,10 +44,11 @@ experiences:
       - role: CI DevOps Engineer
         time: 2019 - 2024
         company: Nokia, Kraków
-        details: |
+        summary: >-
           I transitioned to a new, technical role to gain new experience and further my automation practices in a new project our site was assigned to.
-          Our team was tasked with maintenance and development 
+          Our team was tasked with maintenance and development
           of a mature internal project, its infrastructure and redesign.
+        details: |
           During my time in the team, I was responsible for various tasks, including:
             - Securing stability and high availability of legacy system
             - Introducing infrastructure automation tools to replace legacy procedures
@@ -61,18 +62,20 @@ experiences:
       - role: Scrum Master, Scrum Master Group Coordinator
         time: October 2018 - 2020
         company: Nokia, Kraków
-        details: |
-          I was elected Scrum Master Group Coordinator for our department, where I served as a servant leader for a team of 11 Scrum Masters. 
-          In addition to my role as a Scrum Master for development teams, I also facilitated an open forum between the Scrum Master group and 
+        summary: >-
+          I was elected Scrum Master Group Coordinator for our department, where I served as a servant leader for a team of 11 Scrum Masters.
+          In addition to my role as a Scrum Master for development teams, I also facilitated an open forum between the Scrum Master group and
           various stakeholders.
+        details: |
           Thanks to our company's partnerships with universities, I had the opportunity to deliver lectures and workshops on Scrum and Agile to students from different faculties.
           Furthermore, in 2020, I was invited by the head of the Nokia Bydgoszcz site to conduct a comprehensive week-long workshop, consisting of lectures and activities, for the entire site.
       - role: Scrum Master
         time: 2015 - 2018
         company: Nokia, Kraków
+        summary: >-
+          I fulfilled the role of a Scrum Master for two development teams.
+          My primary responsibilities encompassed providing tools to streamline team workflows, implementing information radiators, facilitating meetings, and resolving any obstacles that hindered progress.
         details: |
-          I fulfilled the role of a Scrum Master for two development teams. 
-          My primary responsibilities encompassed providing tools to streamline team workflows, implementing information radiators, facilitating meetings, and resolving any obstacles that hindered progress. 
           I collaborated closely with management, the Product Owners team, and fellow Scrum Masters to ensure effective coordination. 
           Key aspects of my role included:
             - Offering daily support to the development teams
@@ -82,8 +85,8 @@ experiences:
       - role: Software Developer
         time: 2014 - 2015
         company: Nokia, Kraków
-        details: |
-          I was part of a development team in telecommunication software project for LTE. 
+        summary: >-
+          I was part of a development team in telecommunication software project for LTE.
           I was responsible for developing new features, bug fixing, writing unit and component tests for eNodeB software.
 projects:
     title: Projects
@@ -124,17 +127,19 @@ certificates:
 skills:
     title: Skills &amp; Proficiency
     toolset:
+      - name: AI, agentic AI
+        level: 80%
       - name: Linux, Bash, git
-        level: 75%
+        level: 85%
       - name: gitlab, github, gerrit
         level: 61%
       - name: Python, PHP, JavaScript, C++
         level: 51%
       - name: Jenkins, JCasC, DSL
-        level: 88%
+        level: 68%
       - name: Openstack, Ansible, Docker
         level: 71%
       - name: Scrum, Agile, coaching
-        level: 84%
+        level: 85%
       - name: Managing teams&projects, Jira, MS Teams, Office365
-        level: 64%
+        level: 84%

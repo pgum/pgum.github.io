@@ -1,4 +1,10 @@
 ---
+date: 2020-03-01T21:36:59+01:00
+summary: >-
+  Socratic questions can uncover assumptions behind a team’s decisions. Try them in a retrospective to understand why a problem keeps coming back.
+key-points:
+  - Examine the reasoning behind an existing practice
+  - Use follow-up questions in a Five Whys discussion
 category: concepts
 title: Maieutics - Socratic method #2
 tags: ["lean", "philosophy"]

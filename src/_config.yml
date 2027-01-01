@@ -1,8 +1,9 @@
 # --- General options --- #
 encoding: utf-8
 title: gumulka.net
+url: https://gumulka.net
 url-pretty: gumulka.net
-url-source: https://github.com/pgum/pgum.github.io/tree/master
+url-source: https://github.com/pgum/pgum.github.io/tree/master/src
 port: 4000
 
 description: the notepad of ideas
@@ -21,16 +22,15 @@ author:
   avatar: me/photo_sqar_small.jpg
   citizenship: Polish
  
-# If you want to add a new link that isn't here, you'll need to also edit the file _data/SocialNetworks.yml
+# If you want to add a new link that isn't here, you'll need to also edit the file _data/socialnetworks.yml
   contact:
     email: "pjgumulka@gmail.com"
     phone: 517 463 789
     github: pgum
     linkedin: piotr-gumulka
-    youtube: turtleCalledCalmie
+    youtube: "@turtleCalledCalmie"
 
 resume:
-  print: false
   sidebar:
     education: true
     certs: false
@@ -65,10 +65,11 @@ code:
 
 # --- Navigation bar options --- #
 # List of links in the navigation bar
-navbar-links:
-  "DevOps": "devops"
-  "Slides": "slides"
-#  "All Notes": "notes"
+navbar-links: {}
+
+# Listing columns on wider screens (1 or 2). Phones always use one.
+listing_columns:
+  notes: 2
 
 # Select which share links to show with social-share
 share-links-active:
@@ -102,8 +103,6 @@ kramdown:
 collections:
   notes:
     output: true
-  devops:
-    output: true
   slides:
     output: true
     
@@ -113,41 +112,24 @@ toc:
 
 # Default YAML values (more information on Jekyll's site)
 defaults:
-  -
-    scope:
-      path: "_devops"
-      type: ""
+  - scope:
+      path: ""
     values:
-      layout: "post"
-      category: "devops"
-      permalink: /devops/:title/
-  -
-    scope:
-      path: "_notes"
-      type: ""
+      layout: "site"
+      social-share: false
+      show-avatar: false
+  - scope:
+      path: ""
+      type: "notes"
     values:
       layout: "post"
       permalink: /notes/:title/
-  -
-    scope:
+  - scope:
       path: ""
       type: "slides"
     values:
       layout: "slides"
       permalink: /slides/:title/
-  -
-    scope:
-      path: ""
-      type: "notes"
-    values:
-      layout: "post"
-  -
-    scope:
-      path: "" # all files
-    values:
-      layout: "page"
-      social-share: false
-      show-avatar: false  
 
 # Exclude these files from production site
 exclude:

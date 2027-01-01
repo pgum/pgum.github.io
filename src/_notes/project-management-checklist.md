@@ -1,4 +1,10 @@
 ---
+date: 2024-09-01T17:56:04+02:00
+summary: >-
+  What counts as a finished product, and who will use it? Work through these questions before planning a release.
+key-points:
+  - Agree on definitions for products, releases and clients
+  - Review the project and the people involved
 category: checklists
 title: Project management checklist
 tags: ["project management", "checklist"]

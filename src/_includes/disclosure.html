@@ -1,0 +1,15 @@
+{% assign body = include.body | strip %}
+{% if body != empty %}
+  <details class="{{ include.class | default: 'disclosure' }}">
+    <summary>
+      {{ include.overview }}
+      <span class="disclosure-action">
+        <span>Read more</span>
+        <span>Show less</span>
+      </span>
+    </summary>
+    <div class="details">{{ body }}</div>
+  </details>
+{% else %}
+  <div class="disclosure"><div class="overview">{{ include.overview }}</div></div>
+{% endif %}

@@ -1,24 +1,53 @@
-<!DOCTYPE html>
-<!--[if IE 8]> <html lang="en" class="ie8"> <![endif]-->
-<!--[if IE 9]> <html lang="en" class="ie9"> <![endif]-->
-<!--[if !IE]><!-->
-<html lang="en">
-  <!--<![endif]-->
-  {% include head.html %}
-  <style>
-    body {
-      padding: 0 !important;
-    }
-    .wrapper {
-      max-width: unset !important;
-    }
-  </style>
-  <body>
-    <div class="wrapper">
-      {% include sections/sidebar.html %}
-
-      <div class="main-wrapper">{{ content }}</div>
-    </div>
-    <!--{% include footer-minimal.html %}-->
-  </body>
-</html>
+{% assign cv = site.data.resume %}
+{% assign contact = site.author.contact %}
+<article class="print-cv">
+  <header>
+    <h1>{{ site.author.name }}</h1>
+    <div>{{ contact.phone }}</div>
+    <div>{{ contact.email }}</div>
+    <div>linkedin.com/in/{{ contact.linkedin }}</div>
+    <div>{{ site.url-pretty }}</div>
+  </header>
+  <h2 class="role">{{ page.role }}</h2>
+  {{ cv.career-profile.main | markdownify }}
+  <p class="technologies">{{ cv.skills.toolset | map: "name" | join: " | " | replace: ", ", " | " | escape }}</p>
+  <section>
+    <h2>Experience</h2>
+    {% for job in cv.experiences.info %}
+      <div class="position">
+        <h3><span>{{ job.role }}</span><span>{{ job.time }}</span></h3>
+        <strong>{{ job.company }}</strong>
+        {{ job.summary | append: ' ' | append: job.details | strip | markdownify }}
+      </div>
+    {% endfor %}
+  </section>
+  <section>
+    <h2>Additional activities</h2>
+    {% for project in cv.projects.assignments %}
+      <div class="activity">
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+      </div>
+    {% endfor %}
+  </section>
+  <section>
+    <h2>{{ cv.education.title }}</h2>
+    {% for degree in cv.education.info %}
+      <p><strong>{{ degree.degree }}, {{ degree.university }}</strong> · {{ degree.time }}</p>
+    {% endfor %}
+  </section>
+  <section>
+    <h2>{{ cv.certificates.title }}</h2>
+    {% for cert in cv.certificates.certs %}
+      <p><strong>{{ cert.name }}</strong>, {{ cert.issuer }} {{ cert.date }}</p>
+    {% endfor %}
+  </section>
+  <section>
+    <h2>{{ cv.languages.title }}</h2>
+    {% for language in cv.languages.info %}{{ language.idiom }} – {{ language.level }}{% unless forloop.last %} | {% endunless %}{% endfor %}
+  </section>
+  <section>
+    <h2>{{ cv.interests.title }}</h2>
+    {{ cv.interests.info | map: "item" | join: ", " | escape }}
+  </section>
+</article>

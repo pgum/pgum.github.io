@@ -1,4 +1,7 @@
 ---
+date: 2020-03-01T21:36:59+01:00
+summary: >-
+  Ask everyone to describe what success looks like. Compare that shared picture with the current situation to choose the next steps.
 category: scenarios
 title: Teams vision of goal
 subtitle: Defining common goal, and steps to achieve it
