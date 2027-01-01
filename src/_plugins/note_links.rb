@@ -1,4 +1,5 @@
 require "nokogiri"
+require "set"
 
 module NoteLinks
   # Kramdown can turn straight quotes into typographic quotes.
@@ -8,8 +9,9 @@ module NoteLinks
     return html unless html.include?("#")
 
     # Use the same slugs as the Notes dropdown and the category links.
-    destinations = tags.keys.map { |tag| Jekyll::Utils.slugify(tag) } + categories.keys.map(&:to_s)
-    unresolved = []
+    destinations = tags.keys.to_set { |tag| Jekyll::Utils.slugify(tag) }
+    destinations.merge(categories.keys.map(&:to_s))
+    unresolved = Set.new
     fragment = Nokogiri::HTML5.fragment(html)
     fragment.xpath('.//text()[contains(., "#")]').each do |node|
       next if node.ancestors.any? { |element| %w[a code pre kbd samp script style textarea].include?(element.name) }
@@ -39,7 +41,7 @@ module NoteLinks
       end
       node.content = text[offset..] if offset.positive?
     end
-    unresolved.uniq.each do |reference|
+    unresolved.each do |reference|
       warn "Warning: #{source}: #{reference} was left as text (no matching Notes tag or category)."
     end
     fragment.to_html

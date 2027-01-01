@@ -22,7 +22,7 @@ module SlideFilter
         sections << { "body" => +"", "notes" => +"", "heading" => nil }
         sections.last
       end
-      if node.name == "p" && node.text.strip == SPEAKER_NOTES_DELIMITER
+      if node.name == "p" && node.element_children.empty? && node.text.strip == SPEAKER_NOTES_DELIMITER
         target = "notes"
         next
       end
