@@ -59,3 +59,10 @@
 .highlight .vg { color: #006c70 } /* Name.Variable.Global */
 .highlight .vi { color: #006c70 } /* Name.Variable.Instance */
 .highlight .il { color: #006c70 } /* Literal.Number.Integer.Long */
+
+@media screen {
+  [data-theme="dark"] .highlight :is(.c, .cm, .cp, .c1, .cs, .gh, .go, .gp, .gu, .nn, .w, .bp) { color: var(--muted); }
+  [data-theme="dark"] .highlight :is(.m, .na, .no, .nv, .mf, .mh, .mi, .mo, .sr, .vc, .vg, .vi, .il) { color: #78e2d4; }
+  [data-theme="dark"] .highlight :is(.kt, .nb, .nc, .nt) { color: var(--accent); }
+  [data-theme="dark"] .highlight :is(.gr, .gt, .ni, .ne, .nf, .s, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .s1, .ss) { color: #ffacc0; }
+}

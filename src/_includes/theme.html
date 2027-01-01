@@ -1,0 +1,37 @@
+<script>
+  // Set the theme before loading styles to avoid flashing the wrong colors.
+  (() => {
+    const root = document.documentElement;
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const preferred = () => system.matches ? 'dark' : 'light';
+    let override;
+    try {
+      override = localStorage.getItem('theme');
+    } catch { /* Storage is optional. */ }
+
+    function apply() {
+      const theme = override || preferred();
+      root.dataset.theme = theme;
+      const button = document.getElementById('theme-toggle');
+      if (button) {
+        button.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+        button.hidden = false;
+      }
+    }
+
+    apply();
+    system.addEventListener('change', apply);
+    document.addEventListener('DOMContentLoaded', () => {
+      apply();
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        override = next === preferred() ? null : next;
+        apply();
+        try {
+          if (override) localStorage.setItem('theme', override);
+          else localStorage.removeItem('theme');
+        } catch { /* Keep the choice for this page. */ }
+      });
+    });
+  })();
+</script>

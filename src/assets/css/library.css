@@ -10,7 +10,7 @@
   padding: var(--inset);
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: white;
+  background: var(--surface);
 }
 .library-entry:has(h2 a:is(:hover, :focus-visible)) { border-color: var(--accent); }
 .library-entry h2 { font-size: clamp(20px, 1.8vw, 24px); margin: 0; }
@@ -54,7 +54,7 @@
 
 .note-filters { margin-bottom: 24px; }
 .note-filters a { padding: 8px 14px; }
-.note-filters [aria-current] { background: var(--accent); color: white; }
+.note-filters [aria-current] { background: var(--accent); color: var(--on-accent); }
 @media (max-width: 430px) {
   .note-filters { gap: 5px; }
   .note-filters a { padding: 8px; font-size: 13px; }
@@ -65,7 +65,7 @@
   padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: white;
+  background: var(--surface);
   color: var(--accent);
   font-weight: 500;
   font-family: var(--mono);

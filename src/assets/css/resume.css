@@ -20,11 +20,11 @@
 #contact i { color: var(--muted); margin-right: .4em; }
 .actions .primary {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   padding: 10px 20px;
   border-radius: 9px;
 }
-.actions .primary:hover { color: white; background: #193ea9; }
+.actions .primary:hover { color: var(--on-accent); background: var(--accent-hover); }
 
 .columns {
   display: grid;
@@ -52,7 +52,7 @@ meter {
   margin-top: 7px;
   border: 0;
   border-radius: 8px;
-  background: #e4eaf5;
+  background: var(--line);
 }
 meter::-webkit-meter-bar { background: none; border: 0; height: 5px; }
 meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 8px; }

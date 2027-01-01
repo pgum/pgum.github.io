@@ -60,14 +60,14 @@
 .prose :not(pre) > code {
   padding: .12em .3em;
   border-radius: 4px;
-  background: #edf2ff;
+  background: var(--tint);
   font-size: .9em;
 }
 .prose pre {
   padding: clamp(14px, 2vw, 24px);
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #f4f7fc;
+  background: var(--code);
   font-size: 14px;
   line-height: 1.6;
   tab-size: 4;
@@ -93,7 +93,7 @@
   padding: 14px 20px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: white;
+  background: var(--surface);
 }
 .contents summary { cursor: pointer; font-weight: 600; }
 .contents ul { padding-left: 1.4em; }

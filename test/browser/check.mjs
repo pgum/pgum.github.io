@@ -242,6 +242,34 @@ async function checkDecks() {
   await page.close();
 }
 
+async function checkTheme() {
+  const page = await browser.newPage({colorScheme: 'dark'});
+  page.setDefaultTimeout(5000);
+  await page.goto(origin);
+  const button = page.locator('.footer-tools a + #theme-toggle');
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const dark = await background();
+  assert.equal(await button.innerText(), 'Light mode');
+  await page.emulateMedia({colorScheme: 'light'});
+  await page.waitForSelector('html[data-theme="light"]');
+  const light = await background();
+  assert.notEqual(light, dark);
+  await button.press('Enter');
+  assert.equal(await background(), dark);
+  await page.goto(origin + '/notes/');
+  assert.equal(await background(), dark);
+  await page.emulateMedia({media: 'print'});
+  assert.equal(await background(), 'rgb(255, 255, 255)');
+  await page.emulateMedia({media: 'screen'});
+  await button.click();
+  assert.equal(await background(), light);
+  assert.equal(await page.evaluate(() => localStorage.getItem('theme')), null);
+  await page.goto(origin + '/slides/introduction/');
+  assert.equal(await button.count(), 0);
+  assert.equal(await background(), dark);
+  await page.close();
+}
+
 async function checkAccessibility() {
   const page = await browser.newPage({reducedMotion: 'reduce'});
   page.setDefaultTimeout(6000);
@@ -277,6 +305,13 @@ async function checkAccessibility() {
       return results;
     });
     if (findings.length) violations.push({path, findings});
+    if (!path.startsWith('/slides/')) {
+      await page.locator('#theme-toggle').click();
+      const dark = await page.evaluate(async () => (await axe.run()).violations.map(({id, nodes}) =>
+        ({id, target: nodes[0].target, reason: nodes[0].failureSummary})));
+      if (dark.length) violations.push({path, dark});
+      await page.locator('#theme-toggle').click();
+    }
   }
   assert.deepEqual(violations, []);
   console.log('Accessibility checked on', paths.length, 'pages');
@@ -329,6 +364,7 @@ try {
     for (const size of [[375, 812], [768, 1024], [1440, 900]]) errors.push(...await smoke(...size));
     assert.deepEqual(errors, []);
     await checkDecks();
+    await checkTheme();
     await checkAccessibility();
   }
 } finally {
