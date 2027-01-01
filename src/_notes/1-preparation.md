@@ -82,7 +82,7 @@ network:
 
 For this setup we will use:  
 
-* [CentOS 7 Minimal 2009](http://isoredirect.centos.org/centos/7/isos/x86_64/) - `CentOS-7-x86_64-Minimal-2009`- for HAproxy VM.
+* [CentOS 7 Minimal 2009](https://www.centos.org/download/) - `CentOS-7-x86_64-Minimal-2009`- for HAproxy VM.
 * [Ubuntu 22.04 Server](https://releases.ubuntu.com/jammy/) - `Ubuntu-22.04.4-live-server-amd64` - for  cplane and worker VMs.  
 
 Any linux distro will work I guess, these are the ones I chose to do this exercise on.
