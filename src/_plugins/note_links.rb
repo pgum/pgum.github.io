@@ -2,13 +2,14 @@ require "nokogiri"
 
 module NoteLinks
   # Kramdown can turn straight quotes into typographic quotes.
-  TAG = /(?:\A|(?<=[\s(\[{]))#(?:"([^"\n]+)"|[“”]([^”\n]+)”|([\p{L}\p{N}]+(?:[-_&][\p{L}\p{N}]+)*))/
+  TAG = /(?:\A|(?<=[\s(\[{]))#(?:"([^"\n]*)"|[“”]([^”\n]*)”|([\p{L}\p{N}]+(?:[-_&][\p{L}\p{N}]+)*))/
 
-  def note_links(html, notes_url, tags, categories)
+  def note_links(html, notes_url, tags, categories, source)
     return html unless html.include?("#")
 
     # Use the same slugs as the Notes dropdown and the category links.
     destinations = tags.keys.map { |tag| Jekyll::Utils.slugify(tag) } + categories.keys.map(&:to_s)
+    unresolved = []
     fragment = Nokogiri::HTML5.fragment(html)
     fragment.xpath('.//text()[contains(., "#")]').each do |node|
       next if node.ancestors.any? { |element| %w[a code pre kbd samp script style textarea].include?(element.name) }
@@ -19,7 +20,14 @@ module NoteLinks
         match = Regexp.last_match
         label = parts.compact.first.strip
         slug = Jekyll::Utils.slugify(label)
-        next if slug.empty? || !destinations.include?(slug)
+        if slug.empty? || !destinations.include?(slug)
+          quoted = parts.last.nil?
+          # Numbered references are common in prose. Quotes signal an explicit tag.
+          if quoted || !label.match?(/\A\d+\z/)
+            unresolved << (quoted ? %Q(#"#{label}") : "##{label}")
+          end
+          next
+        end
 
         link = Nokogiri::XML::Node.new("a", node.document)
         link["href"] = "#{notes_url}##{slug}"
@@ -30,6 +38,9 @@ module NoteLinks
         offset = match.end(0)
       end
       node.content = text[offset..] if offset.positive?
+    end
+    unresolved.uniq.each do |reference|
+      warn "Warning: #{source}: #{reference} was left as text (no matching Notes tag or category)."
     end
     fragment.to_html
   end

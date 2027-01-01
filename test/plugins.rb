@@ -1,5 +1,6 @@
 require "jekyll"
 require "tmpdir"
+require "stringio"
 require "./src/_plugins/include_absolute"
 require "./src/_plugins/code_snippets"
 
@@ -33,18 +34,32 @@ markdown = <<~MD
   Use #concepts. Leave #1, #unknown, C#, /page/#fragment, `#code` and [#existing](/) alone.
 
       #shell
+
+  Unknown #unknown, #"missing topic", #"1" and `#literal`.
+  [#unlinked](/)
+
 MD
 html = Kramdown::Document.new(markdown, input: 'GFM').to_html
-template = Liquid::Template.parse("{{ html | note_links: '/notes/', tags, categories }}")
+template = Liquid::Template.parse("{{ html | note_links: '/notes/', tags, categories, '_notes/example.md' }}")
 tags = ["dupa", "dupa cipa", "inspect&adapt", "lean", "code", "existing", "shell"].to_h { |tag| [tag, []] }
-result = template.render!("html" => html, "tags" => tags, "categories" => {"concepts" => {}})
+warnings = StringIO.new
+begin
+  original_stderr = $stderr
+  $stderr = warnings
+  result = template.render!("html" => html, "tags" => tags, "categories" => {"concepts" => {}})
+ensure
+  $stderr = original_stderr
+end
+expected_warnings = ['#unknown', '#"missing topic"', '#"1"']
+actual = warnings.string.lines.map { |line| line[/Warning: _notes\/example.md: (.+) was left as text/, 1] }
+abort "Unexpected hashtag warnings: #{warnings.string}" unless actual == expected_warnings
 doc = Nokogiri::HTML5.fragment(result)
 abort "Lost text around note links: #{result}" unless doc.text.start_with?("Use dupa and dupa cipa, (inspect&adapt) and lean.")
 links = doc.css("a.note-tag").map { |link| [link.text, link["href"]] }
 expected = [["dupa", "/notes/#dupa"], ["dupa cipa", "/notes/#dupa-cipa"],
             ["inspect&adapt", "/notes/#inspect-adapt"], ["lean", "/notes/#lean"],
             ["concepts", "/notes/#concepts"]]
-abort "Unexpected note links: #{result}" unless links == expected && doc.css("a").size == 6
+abort "Unexpected note links: #{result}" unless links == expected && doc.css("a").size == 7
 abort "Unknown references must stay literal" unless doc.text.include?("Leave #1, #unknown")
 numeric = template.render!("html" => "<p>See #1 and #2.</p>", "tags" => {}, "categories" => {"1" => {}})
 abort "Numeric category not linked correctly" unless numeric.include?('href="/notes/#1"') && numeric.include?("and #2.")

@@ -53,7 +53,10 @@ or `make release 1.2.3` to choose another increment or a specific newer version.
   filtered by the tag slug, for example `/notes/#project-management`.
   Jekyll only links existing tag slugs and category keys. For example,
   `#concepts` opens that category, while `#1` stays literal unless a tag
-  or category named `1` exists.
+  or category named `1` exists. Builds (including `make check`) warn once
+  per article for each unknown hashtag. Quoted references such as
+  `#"missing topic"` and `#"1"` always warn when unresolved. Bare numbers
+  such as `#1` are silent.
   Keep using front matter `tags` to categorize the article itself. Use inline
   code for a literal hashtag.
 - Notes articles use `post.html`. Set `toc: true` in front matter
