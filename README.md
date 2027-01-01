@@ -51,6 +51,9 @@ or `make release 1.2.3` to choose another increment or a specific newer version.
 - Link to a tag in article prose with `#lean`, `#inspect&adapt` or
   `#"project management"`. Readers see just the term. The link opens Notes
   filtered by the tag slug, for example `/notes/#project-management`.
+  Jekyll only links existing tag slugs and category keys. For example,
+  `#concepts` opens that category, while `#1` stays literal unless a tag
+  or category named `1` exists.
   Keep using front matter `tags` to categorize the article itself. Use inline
   code for a literal hashtag.
 - Notes articles use `post.html`. Set `toc: true` in front matter

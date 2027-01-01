@@ -30,16 +30,22 @@ puts "Checked includes, snippet ranges, line selection and source URLs"
 require "./src/_plugins/note_links"
 markdown = <<~MD
   Use #dupa and #"dupa cipa", (#inspect&adapt) and #lean.
-  Leave #1, C#, /page/#fragment, `#code` and [#existing](/) alone.
+  Use #concepts. Leave #1, #unknown, C#, /page/#fragment, `#code` and [#existing](/) alone.
 
       #shell
 MD
 html = Kramdown::Document.new(markdown, input: 'GFM').to_html
-result = Liquid::Template.parse("{{ html | note_links: '/notes/' }}").render!("html" => html)
+template = Liquid::Template.parse("{{ html | note_links: '/notes/', tags, categories }}")
+tags = ["dupa", "dupa cipa", "inspect&adapt", "lean", "code", "existing", "shell"].to_h { |tag| [tag, []] }
+result = template.render!("html" => html, "tags" => tags, "categories" => {"concepts" => {}})
 doc = Nokogiri::HTML5.fragment(result)
 abort "Lost text around note links: #{result}" unless doc.text.start_with?("Use dupa and dupa cipa, (inspect&adapt) and lean.")
 links = doc.css("a.note-tag").map { |link| [link.text, link["href"]] }
 expected = [["dupa", "/notes/#dupa"], ["dupa cipa", "/notes/#dupa-cipa"],
-            ["inspect&adapt", "/notes/#inspect-adapt"], ["lean", "/notes/#lean"]]
-abort "Unexpected note links: #{result}" unless links == expected && doc.css("a").size == 5
+            ["inspect&adapt", "/notes/#inspect-adapt"], ["lean", "/notes/#lean"],
+            ["concepts", "/notes/#concepts"]]
+abort "Unexpected note links: #{result}" unless links == expected && doc.css("a").size == 6
+abort "Unknown references must stay literal" unless doc.text.include?("Leave #1, #unknown")
+numeric = template.render!("html" => "<p>See #1 and #2.</p>", "tags" => {}, "categories" => {"1" => {}})
+abort "Numeric category not linked correctly" unless numeric.include?('href="/notes/#1"') && numeric.include?("and #2.")
 puts "Checked inline note tag links"
