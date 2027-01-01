@@ -1,0 +1,56 @@
+{% assign canonical = page.url | absolute_url %}
+{% assign title = page.meta-title | default: page.title | default: site.title %}
+{% capture description %}{% include description.html doc=page %}{% endcapture %}
+{% assign image = site.author.avatar | prepend: '/assets/img/' | absolute_url %}
+{% assign preview = page.share-img | default: image | absolute_url %}
+{% assign image_alt = page.share-img-alt | default: site.author.name %}
+{% assign person_id = '/' | absolute_url | append: '#person' %}
+<title>{{ title | escape }}{% if title != site.title %} {{ site.title-separator }} {{ site.title | escape }}{% endif %}</title>
+<link rel="canonical" href="{{ canonical | escape }}">
+<meta name="author" content="{{ site.author.name | escape }}">
+<meta name="description" content="{{ description | escape }}">
+{% if page.url == '/404.html' %}<meta name="robots" content="noindex">{% endif %}
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:type" content="{% if page.collection == 'notes' %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ canonical | escape }}">
+<meta property="og:title" content="{{ title | escape }}">
+<meta property="og:description" content="{{ description | escape }}">
+<meta property="og:image" content="{{ preview | escape }}">
+<meta property="og:image:alt" content="{{ image_alt | escape }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ title | escape }}">
+<meta name="twitter:description" content="{{ description | escape }}">
+<meta name="twitter:image" content="{{ preview | escape }}">
+<meta name="twitter:image:alt" content="{{ image_alt | escape }}">
+{% if page.collection == 'notes' or page.url == '/' %}
+{% capture schema %}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ site.author.name | jsonify }},
+      "url": {{ '/' | absolute_url | jsonify }},
+      "image": {{ image | jsonify }},
+      "sameAs": [
+        {{ site.data.socialnetworks.github.baseURL | append: site.author.contact.github | jsonify }},
+        {{ site.data.socialnetworks.linkedin.baseURL | append: site.author.contact.linkedin | jsonify }},
+        {{ site.data.socialnetworks.youtube.baseURL | append: site.author.contact.youtube | jsonify }}
+      ]
+    }
+    {% if page.collection == 'notes' %},
+    {
+      "@type": "Article",
+      "headline": {{ title | jsonify }},
+      "description": {{ description | jsonify }},
+      "mainEntityOfPage": {{ canonical | jsonify }},
+      "author": {"@id": {{ person_id | jsonify }}},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }}
+    }
+    {% endif %}
+  ]
+}
+{% endcapture %}
+<script type="application/ld+json">{{ schema | replace: '<', '\u003c' }}</script>
+{% endif %}

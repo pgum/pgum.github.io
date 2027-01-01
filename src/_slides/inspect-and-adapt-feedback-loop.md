@@ -1,6 +1,7 @@
 ---
 layout: slides
 category: slides
+meta-description: Explore how teams use feedback loops, daily standups and retrospectives to inspect their work and adapt their plans.
 tags: [feedback loop, waiting]
 key-points: 
  - Rational decision making process

@@ -1,0 +1,3 @@
+{%- assign doc = include.doc -%}
+{%- assign points = doc.key-points | join: " · " -%}
+{{- doc.meta-description | default: doc.intro | default: doc.summary | default: doc.subtitle | default: points | default: doc.title | default: site.description | strip | normalize_whitespace -}}

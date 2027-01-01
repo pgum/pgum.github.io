@@ -1,6 +1,7 @@
 ---
 layout: slides
 category: slides
+meta-description: Learn when to give feedback and how to structure a conversation around facts, feelings, consequences and expectations.
 tags: [feedback loop, softskills, underused talent]
 key-points: 
   - Rational decision making process

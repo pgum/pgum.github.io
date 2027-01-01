@@ -46,7 +46,6 @@ code:
     shell: "cmd" # shell output file extension
     output: "log" # same for logs
   header:
-    style: "#####"
     use_icons: true
     link_source: true
     show_lines: true
@@ -112,6 +111,10 @@ toc:
 
 # Default YAML values (more information on Jekyll's site)
 defaults:
+  - scope:
+      path: "assets"
+    values:
+      sitemap: false
   - scope:
       path: ""
     values:

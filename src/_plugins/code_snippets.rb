@@ -77,7 +77,7 @@ module Jekyll
       config = context.registers[:site].config['code']
       @options = context["include"] || {}
       if config['header']['use_icons']
-        "<i class=\"fa-solid #{config['icons'][type]}\"></i> "
+        "<i class=\"fa-solid #{config['icons'][type]}\" aria-hidden=\"true\"></i> "
       else
         ""
       end
@@ -102,20 +102,15 @@ module Jekyll
       end
     end
 
-    def print_header_symbol(context)
-      config = context.registers[:site].config['code']
-      "\n#{config['header']['style']} "
-    end
-
     def print_header(context,type)
-      config = context.registers[:site].config['code']
       @options = context["include"] || {}
       return "" if @options["noheader"] && type == "code"
-      top = print_header_symbol(context)
+      top = +"\n**"
       top << print_icon(context,type)
       top << make_name_header(context,type) 
       top << print_lines_header(context,type)
-      top << " \n"
+      top.rstrip!
+      top << "**\n\n"
       return top
     end
     
