@@ -30,7 +30,7 @@ puts "Checked includes, snippet ranges, line selection and source URLs"
 
 require "./src/_plugins/note_links"
 markdown = <<~MD
-  Use #dupa and #"dupa cipa", (#inspect&adapt) and #lean.
+  Use #lupa and #"lupa lipa", (#inspect&adapt) and #lean.
   Use #concepts. Leave #1, #unknown, C#, /page/#fragment, `#code` and [#existing](/) alone.
 
       #shell
@@ -41,7 +41,7 @@ markdown = <<~MD
 MD
 html = Kramdown::Document.new(markdown, input: 'GFM').to_html
 template = Liquid::Template.parse("{{ html | note_links: '/notes/', tags, categories, '_notes/example.md' }}")
-tags = ["dupa", "dupa cipa", "inspect&adapt", "lean", "code", "existing", "shell"].to_h { |tag| [tag, []] }
+tags = ["lupa", "lupa lipa", "inspect&adapt", "lean", "code", "existing", "shell"].to_h { |tag| [tag, []] }
 warnings = StringIO.new
 begin
   original_stderr = $stderr
@@ -54,9 +54,9 @@ expected_warnings = ['#unknown', '#"missing topic"', '#"1"']
 actual = warnings.string.lines.map { |line| line[/Warning: _notes\/example.md: (.+) was left as text/, 1] }
 abort "Unexpected hashtag warnings: #{warnings.string}" unless actual == expected_warnings
 doc = Nokogiri::HTML5.fragment(result)
-abort "Lost text around note links: #{result}" unless doc.text.start_with?("Use dupa and dupa cipa, (inspect&adapt) and lean.")
+abort "Lost text around note links: #{result}" unless doc.text.start_with?("Use lupa and lupa lipa, (inspect&adapt) and lean.")
 links = doc.css("a.note-tag").map { |link| [link.text, link["href"]] }
-expected = [["dupa", "/notes/#dupa"], ["dupa cipa", "/notes/#dupa-cipa"],
+expected = [["lupa", "/notes/#lupa"], ["lupa lipa", "/notes/#lupa-lipa"],
             ["inspect&adapt", "/notes/#inspect-adapt"], ["lean", "/notes/#lean"],
             ["concepts", "/notes/#concepts"]]
 abort "Unexpected note links: #{result}" unless links == expected && doc.css("a").size == 7
