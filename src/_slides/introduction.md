@@ -12,7 +12,7 @@ key-points:
 
 # Piotr Gumułka, MSc BA
 
-* {{ site.author.contact.email }} pgum.github.io
+* {{ site.author.contact.email }} {{ site.url-pretty }}
 * 5 years of DevOps
 * 5 years of SM experience, some PO
 * Certificates: *CSP SM, CSP PO, CSM, CSPO*  

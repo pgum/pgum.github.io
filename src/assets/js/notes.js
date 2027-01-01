@@ -1,3 +1,5 @@
+const TAG_COUNT_WIDTH = 3;
+
 const filters = [...document.querySelectorAll('.note-filters a')];
 const categories = filters.map(link => link.hash.slice(1));
 const select = document.querySelector('#note-tag');
@@ -37,7 +39,7 @@ function filterNotes() {
   }
   for (const {option, label} of options) {
     const count = counts.get(option.value) || 0;
-    option.text = `${String(count).padStart(3, '\u00a0')} | ${label}`;
+    option.text = `${String(count).padStart(TAG_COUNT_WIDTH, '\u00a0')} | ${label}`;
     option.hidden = !count && !option.selected;
   }
   const empty = document.querySelector('#no-results');

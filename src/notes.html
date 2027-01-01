@@ -7,7 +7,7 @@ unit: notes
 ---
 <nav class="note-filters topics" aria-label="Filter notes">
   <a href="#">All</a>
-  {% for entry in site.data.categories %}
+  {% for entry in site.data.active_categories %}
     {% assign key = entry[0] %}
     <a href="#{{ entry[0] }}">{% include category.html key=key %}</a>
   {% endfor %}

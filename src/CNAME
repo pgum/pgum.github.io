@@ -1,1 +1,6 @@
-gumulka.net
+---
+layout: null
+permalink: /CNAME
+sitemap: false
+---
+{{ site.url-pretty }}

@@ -1,3 +1,7 @@
+---
+layout: null
+compact_max_width: 760px
+---
 #library { padding-bottom: var(--space); overflow-wrap: anywhere; }
 .library-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .library-list[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -46,7 +50,7 @@
   font-weight: 600;
   margin-bottom: 12px;
 }
-@media (max-width: 760px) {
+@media (max-width: {{ page.compact_max_width }}) {
   .library-list[data-columns="2"] { grid-template-columns: minmax(0, 1fr); }
   .library-list { gap: 16px; }
 }
@@ -71,6 +75,6 @@
   font-family: var(--mono);
   font-size: 14px;
 }
-@media (max-width: 760px) {
+@media (max-width: {{ page.compact_max_width }}) {
   #note-tag { width: 100%; }
 }

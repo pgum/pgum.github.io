@@ -9,7 +9,7 @@ layout: null
     <link>{{ '' | absolute_url }}</link>
     <atom:link href="{{ 'feed.xml' | absolute_url }}" rel="self" type="application/rss+xml" />
     {% assign recent_notes = site.notes | sort: "date" | reverse %}
-    {% for post in recent_notes limit:20 %}
+    {% for post in recent_notes limit:site.rss_article_limit %}
       <item>
         <title>{{ post.title | xml_escape }}</title>
         {% capture description %}{% include description.html doc=post %}{% endcapture %}

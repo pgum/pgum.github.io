@@ -7,7 +7,11 @@ unique-css:
 {% assign section_url = '/notes/' | relative_url %}
 {% capture label %}
   <a href="{{ section_url }}">Notes</a>
-  / <a href="{{ section_url }}#{{ page.category }}">{% include category.html key=page.category %}</a>
+  {% if site.data.active_categories[page.category] %}
+    / <a href="{{ section_url }}#{{ page.category }}">{% include category.html key=page.category %}</a>
+  {% elsif page.category %}
+    / {{ page.category | escape }}
+  {% endif %}
 {% endcapture %}
 <article class="article">
   {% include page-heading.html label=label %}
@@ -15,7 +19,7 @@ unique-css:
     {% capture contents %}{% toc %}{% endcapture %}
     {% include disclosure.html class="contents" overview="On this page" body=contents %}
   {% endif %}
-  <div class="prose">{{ content | note_links: section_url, site.tags, site.data.categories, page.path }}</div>
+  <div class="prose">{{ content | note_links: section_url, site.tags, site.data.active_categories, page.path }}</div>
   {% if page.social-share %}{% include social-share.html %}{% endif %}
   <nav class="article-links" aria-label="More articles">
     <a href="{{ section_url }}">Back to Notes</a>

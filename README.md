@@ -19,7 +19,8 @@ Ruby 3.3 and installs the gems from the root lockfile inside Docker.
 | `make lighthouse` | Report mobile performance and accessibility scores. |
 | `make tests-site` | Build and check HTML, local links, tag coverage, canonical URLs and RSS ordering. |
 
-Open <http://127.0.0.1:4000/>. Use `make dev PORT=4100` or
+Open <http://127.0.0.1:4000/>. Make and Docker Compose share the default
+port in the tracked `.env` file. Keep secrets out of this file. Use `make dev PORT=4100` or
 `make prod PORT=4100` to change the port. Stop with Ctrl+C.
 Run one mode at a time because they share `_site/`. Restart after changing
 `src/_config.yml` or dependencies. The preview binds to loopback only.

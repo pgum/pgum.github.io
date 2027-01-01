@@ -1,4 +1,5 @@
 require "open3"
+require_relative "../src/_lib/site_domain"
 
 def git(*args)
   output, status = Open3.capture2("git", *args)
@@ -26,5 +27,5 @@ abort "Release checks failed" unless system(ENV.fetch("MAKE", "make"), "check")
 abort "Repository changed during QA" unless git("rev-parse", "HEAD") == commit && git("status", "--porcelain").empty?
 
 tag = "v#{version.join('.')}"
-git("tag", "-a", tag, "-m", "gumulka.net #{tag}", commit)
+git("tag", "-a", tag, "-m", "#{SiteDomain.host} #{tag}", commit)
 puts "Created local tag #{tag} at #{commit[0, 10]}"

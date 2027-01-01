@@ -1,5 +1,16 @@
+---
+layout: null
+two_column_agenda_min_items: 9
+hide_title_max_width: 640px
+---
 .deck {
   --deck-inset: 4vw;
+  --control-size: 44px;
+  --control-icon-size: 36px;
+  --control-icon-inset: calc((var(--control-size) - var(--control-icon-size)) / 2);
+  --controls-bottom: 22px;
+  --counter-gap: 4px;
+  --back-link-space: 175px;
   --ink: #f7faff;
   --muted: #c1d0e7;
   --accent: #90baff;
@@ -45,7 +56,7 @@
 .reveal pre { white-space: pre-wrap; font: .85em/1.35 var(--mono); }
 .reveal a:not(.brand) { color: var(--accent); text-decoration: none; }
 .reveal a:hover, .reveal a:focus-visible { text-decoration: underline; }
-.reveal .agenda ol:has(li:nth-child(9)) { columns: 2; column-gap: 2em; }
+.reveal .agenda ol:has(li:nth-child({{ page.two_column_agenda_min_items }})) { columns: 2; column-gap: 2em; }
 .reveal .agenda li { break-inside: avoid; }
 
 .reveal .masthead {
@@ -63,13 +74,17 @@
 #menu-toggle {
   position: absolute;
   left: var(--deck-inset);
-  bottom: 22px;
+  bottom: var(--controls-bottom);
   z-index: 20;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--control-size);
+  height: var(--control-size);
   padding: 0;
+}
+#menu-toggle svg {
+  width: var(--control-icon-size);
+  height: var(--control-icon-size);
 }
 #menu-toggle, #slide-menu button {
   font: inherit;
@@ -80,20 +95,19 @@
 }
 .reveal .controls, .reveal .progress { color: var(--accent); }
 .reveal .controls { right: var(--deck-inset); }
-/* Match the inset of the 36px menu icon inside its 44px button. */
-.reveal:not(.has-vertical-slides) .controls .navigate-right { right: 4px; }
+.reveal:not(.has-vertical-slides) .controls .navigate-right { right: var(--control-icon-inset); }
 .reveal .slide-number {
-  left: calc(var(--deck-inset) + 48px);
+  left: calc(var(--deck-inset) + var(--control-size) + var(--counter-gap));
   right: auto;
-  bottom: 22px;
+  bottom: var(--controls-bottom);
   padding: 0;
   background: transparent;
-  font: 18px/44px var(--sans);
+  font: 18px/var(--control-size) var(--sans);
   color: var(--muted);
 }
 .print-pdf .masthead, .print-pdf #menu-toggle { display: none; }
 @media print { .masthead, #menu-toggle { display: none !important; } }
-@media (max-width: 640px) { .deck-title { display: none; } }
+@media (max-width: {{ page.hide_title_max_width }}) { .deck-title { display: none; } }
 
 #slide-menu {
   position: fixed;
@@ -138,7 +152,7 @@
 .reveal .back-to-slides {
   display: none;
   position: absolute;
-  bottom: 26px;
+  bottom: calc(var(--controls-bottom) + var(--control-icon-inset));
   right: var(--deck-inset);
   z-index: 2;
   padding: 10px;
@@ -147,7 +161,7 @@
 @media screen {
   .reveal:not(.overview):has(.end.present) .back-to-slides { display: block; }
   .reveal:has(.end.present) .controls .navigate-right { display: none; }
-  .reveal:has(.end.present) .controls .navigate-left { right: 175px; }
+  .reveal:has(.end.present) .controls .navigate-left { right: var(--back-link-space); }
 }
 
 .deck main { height: 100%; }

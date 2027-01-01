@@ -8,5 +8,5 @@ services:
       - ./src:/site/src:ro
       - ./_site:/site/_site
     ports:
-      - "127.0.0.1:${PORT:-4000}:${PORT:-4000}"
-    command: bundle exec jekyll serve --source src --destination _site --disable-disk-cache --host 0.0.0.0 --port ${PORT:-4000} --force_polling
+      - "127.0.0.1:${PORT:-${DEFAULT_PORT}}:${PORT:-${DEFAULT_PORT}}"
+    command: bundle exec jekyll serve --source src --destination _site --disable-disk-cache --host 0.0.0.0 --port ${PORT:-${DEFAULT_PORT}} --force_polling

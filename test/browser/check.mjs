@@ -5,17 +5,39 @@ import {createServer} from 'node:http';
 import handler from 'serve-handler';
 import {chromium} from 'playwright-core';
 
-const origin = 'http://127.0.0.1:8080';
+const SERVER_HOST = '127.0.0.1';
+const SERVER_PORT = 8080;
+const DEBUG_PORT = 9222;
+const PAGE_TIMEOUT_MS = 6_000;
+const MOBILE_VIEWPORT_THRESHOLD = 1000;
+const LIBRARY_COMPACT_MAX_WIDTH = 760;
+const EXPECTED_LOGO_WIDTH = 96;
+const EXPECTED_TAG_COUNT_WIDTH = 3;
+const MAX_RESUME_PAGES = 2;
+
+const NOTE_FILTERS = {
+  standaloneCategory: 'checklists',
+  combinedCategory: 'concepts',
+  combinedTag: 'lean',
+  categoryWithoutTag: 'devops',
+  directTag: 'project-management',
+  linkedTag: 'inspect-adapt',
+  missingTag: 'tag-without-articles',
+  alternateCategory: 'scenarios'
+};
+
+const origin = `http://${SERVER_HOST}:${SERVER_PORT}`;
 const server = createServer((req, res) => handler(req, res, {public: '/site'}));
-server.listen(8080, '127.0.0.1');
+server.listen(SERVER_PORT, SERVER_HOST);
 const browser = await chromium.launch({
   executablePath: '/usr/bin/chromium',
-  args: ['--remote-debugging-port=9222', '--disable-dev-shm-usage']
+  args: [`--remote-debugging-port=${DEBUG_PORT}`, '--disable-dev-shm-usage']
 });
 
 async function smoke(width, height) {
-  const page = await browser.newPage({viewport: {width, height}, isMobile: width < 1000, hasTouch: width < 1000});
-  page.setDefaultTimeout(6000);
+  const isMobile = width < MOBILE_VIEWPORT_THRESHOLD;
+  const page = await browser.newPage({viewport: {width, height}, isMobile, hasTouch: isMobile});
+  page.setDefaultTimeout(PAGE_TIMEOUT_MS);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', r => {
@@ -31,13 +53,13 @@ async function smoke(width, height) {
     const configured = Number(await list.getAttribute('data-columns'));
     assert([1, 2].includes(configured));
     const actual = await list.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
-    assert.equal(actual, width <= 760 ? 1 : configured);
+    assert.equal(actual, width <= LIBRARY_COMPACT_MAX_WIDTH ? 1 : configured);
   }
   await page.goto(origin);
   await page.locator('#resume').waitFor();
   await layout();
   assert.equal(await page.locator('img:not(.brand img)').count(), 1);
-  assert(await page.locator('.brand img').evaluate(img => img.naturalWidth === 96));
+  assert.equal(await page.locator('.brand img').evaluate(img => img.naturalWidth), EXPECTED_LOGO_WIDTH);
   assert(await page.locator('.avatar').evaluate(img => img.naturalWidth > 0));
   for (const prefix of ['mailto:', 'tel:', 'https://github.com/', 'https://linkedin.com/in/']) {
     assert(await page.locator(`#contact a[href^="${prefix}"]`).count(), prefix);
@@ -107,46 +129,54 @@ async function smoke(width, height) {
   const cards = page.locator('.library-entry');
   assert.equal(await cards.locator('details').count(), 0);
   assert(await cards.first().locator('li').first().isVisible());
-  await page.locator('.note-filters a[href="#checklists"]').click();
-  await page.locator('.note-filters a[href="#checklists"][aria-current]').waitFor();
-  assert.equal(await page.locator('.library-entry:visible:not([data-category="checklists"])').count(), 0);
-  await page.locator('.note-filters a[href="#"]').click();
+  const {standaloneCategory, combinedCategory, combinedTag, categoryWithoutTag,
+    directTag, linkedTag, missingTag, alternateCategory} = NOTE_FILTERS;
   const tags = page.locator('#note-tag');
-  await tags.selectOption('lean');
-  await page.waitForURL(/\/notes\/#lean$/);
-  const lean = tags.locator('option[value="lean"]');
-  const leanCount = await page.locator('.library-entry:has(a[href="/notes/#lean"])').count();
-  assert.equal(await lean.textContent(), String(leanCount).padStart(3, '\u00a0') + ' | lean');
-  await page.locator('.note-filters a[href="#concepts"]').click();
-  await page.locator('.note-filters a[href="#concepts"][aria-current]').waitFor();
-  assert.equal(await tags.inputValue(), '');
-  await tags.selectOption('lean');
-  await page.waitForURL(/#concepts#lean$/);
-  await page.reload();
-  await page.locator('.note-filters a[href="#concepts"][aria-current]').waitFor();
-  assert.equal(await tags.inputValue(), 'lean');
   const visible = page.locator('.library-entry:visible');
+  const categoryLink = category => page.locator(`.note-filters a[href="#${category}"]`);
+  const activeCategory = category => page.locator(`.note-filters a[href="#${category}"][aria-current]`);
+  const tagLink = tag => page.locator(`a[href="/notes/#${tag}"]`);
+  const waitForTag = tag => page.waitForFunction(value => document.querySelector('#note-tag').value === value, tag);
+
+  await categoryLink(standaloneCategory).click();
+  await activeCategory(standaloneCategory).waitFor();
+  assert.equal(await page.locator(`.library-entry:visible:not([data-category="${standaloneCategory}"])`).count(), 0);
+  await categoryLink('').click();
+  await tags.selectOption(combinedTag);
+  await page.waitForURL(`${origin}/notes/#${combinedTag}`);
+  const selectedOption = tags.locator(`option[value="${combinedTag}"]`);
+  const taggedCards = cards.filter({has: tagLink(combinedTag)});
+  const countText = String(await taggedCards.count()).padStart(EXPECTED_TAG_COUNT_WIDTH, '\u00a0');
+  assert.equal(await selectedOption.textContent(), `${countText} | ${combinedTag}`);
+  await categoryLink(combinedCategory).click();
+  await activeCategory(combinedCategory).waitFor();
+  assert.equal(await tags.inputValue(), '');
+  await tags.selectOption(combinedTag);
+  await page.waitForURL(`${origin}/notes/#${combinedCategory}#${combinedTag}`);
+  await page.reload();
+  await activeCategory(combinedCategory).waitFor();
+  assert.equal(await tags.inputValue(), combinedTag);
   assert(await visible.count() > 0);
-  assert.equal(await visible.count(), await page.locator('.library-entry[data-category="concepts"]:has(a[href="/notes/#lean"])').count());
-  assert.equal(parseInt(await lean.textContent(), 10), await visible.count());
-  await page.locator('.note-filters a[href="#slides"]').click();
-  await page.locator('.note-filters a[href="#slides"][aria-current]').waitFor();
+  assert.equal(await visible.count(), await taggedCards.and(page.locator(`[data-category="${combinedCategory}"]`)).count());
+  assert.equal(parseInt(await selectedOption.textContent(), 10), await visible.count());
+  await categoryLink('slides').click();
+  await activeCategory('slides').waitFor();
   assert.equal(await tags.inputValue(), '');
   await page.goBack();
-  await page.waitForFunction(() => document.querySelector('#note-tag').value === 'lean');
-  assert.equal(await tags.locator('option[value="devops"]').count(), 0);
-  await page.locator('.note-filters a[href="#"]').click();
-  await page.locator('.note-filters a[href="#"][aria-current]').waitFor();
-  await page.goto(origin + '/notes/#project-management');
-  await page.waitForFunction(() => document.querySelector('#note-tag').value === 'project-management');
+  await waitForTag(combinedTag);
+  assert.equal(await tags.locator(`option[value="${categoryWithoutTag}"]`).count(), 0);
+  await categoryLink('').click();
+  await activeCategory('').waitFor();
+  await page.goto(`${origin}/notes/#${directTag}`);
+  await waitForTag(directTag);
   assert(await visible.count() > 0);
-  assert.equal(await visible.count(), await visible.filter({has: page.locator('a[href="/notes/#project-management"]')}).count());
-  await page.goto(origin + '/notes/#tag-without-articles');
+  assert.equal(await visible.count(), await visible.filter({has: tagLink(directTag)}).count());
+  await page.goto(`${origin}/notes/#${missingTag}`);
   await page.locator('#no-results').waitFor();
   assert.equal(await visible.count(), 0);
   const count = await cards.count();
   assert(count > 1);
-  for (const hash of ['concepts', 'scenarios', '[', '']) {
+  for (const hash of [combinedCategory, alternateCategory, '[', '']) {
     await page.evaluate(value => location.hash = value, hash);
     await page.waitForFunction(() => {
       const cards = [...document.querySelectorAll('.library-entry')];
@@ -155,8 +185,8 @@ async function smoke(width, height) {
       return cards.every(c => Boolean(c.offsetWidth) === (!active || c.dataset.category === category));
     });
   }
-  await page.locator('.library-entry .topics a[href="/notes/#inspect-adapt"]').first().click();
-  await page.waitForFunction(() => document.querySelector('#note-tag').value === 'inspect-adapt');
+  await page.locator('.library-entry .topics').locator(tagLink(linkedTag)).first().click();
+  await waitForTag(linkedTag);
   await layout();
   await page.locator('.note-filters a[href="#"]').click();
   await page.waitForFunction(() => !document.querySelector('#note-tag').value);
@@ -173,7 +203,7 @@ async function smoke(width, height) {
   await page.locator('.prose :target').waitFor();
   assert(await page.locator('.prose pre').count() > 0);
   await layout();
-  for (const [category, section] of [['devops', 'notes'], ['slides', 'slides']]) {
+  for (const [category, section] of [[categoryWithoutTag, 'notes'], ['slides', 'slides']]) {
     await page.goto(origin + '/notes/#' + category);
     const filter = page.locator(`.note-filters a[href="#${category}"][aria-current]`);
     await filter.waitFor();
@@ -259,7 +289,7 @@ async function checkDecks() {
 
 async function checkTheme() {
   const page = await browser.newPage({colorScheme: 'dark'});
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(PAGE_TIMEOUT_MS);
   await page.goto(origin);
   const button = page.locator('.footer-tools a + #theme-toggle');
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -287,7 +317,7 @@ async function checkTheme() {
 
 async function checkAccessibility() {
   const page = await browser.newPage({reducedMotion: 'reduce'});
-  page.setDefaultTimeout(6000);
+  page.setDefaultTimeout(PAGE_TIMEOUT_MS);
   const paths = ['/', '/404.html', '/notes/'];
   for (const section of ['notes', 'slides']) {
     for (const entry of readdirSync('/site/' + section, {withFileTypes: true})) {
@@ -356,8 +386,8 @@ async function checkResumePrint() {
   const info = execFileSync('pdfinfo', ['-'], {input: pdf, encoding: 'utf8'});
   const pages = Number(info.match(/^Pages:\s+(\d+)/m)?.[1]);
   assert(pages > 0, 'Unable to count resume pages');
-  console.log(`Resume print: ${pages} A4 page(s), maximum 2`);
-  assert(pages <= 2, `Resume exceeds the two-page limit by ${pages - 2}`);
+  console.log(`Resume print: ${pages} A4 page(s), maximum ${MAX_RESUME_PAGES}`);
+  assert(pages <= MAX_RESUME_PAGES, `Resume exceeds the ${MAX_RESUME_PAGES}-page limit by ${pages - MAX_RESUME_PAGES}`);
   await page.close();
 }
 
@@ -368,7 +398,7 @@ try {
     const {default: lighthouse} = await import('lighthouse');
     for (const path of ['/', '/notes/']) {
       const {lhr} = await lighthouse(origin + path, {
-        port: 9222, onlyCategories: ['performance', 'accessibility']
+        port: DEBUG_PORT, onlyCategories: ['performance', 'accessibility']
       });
       const {performance, accessibility} = lhr.categories;
       console.log(path, 'performance', performance.score, 'accessibility', accessibility.score);

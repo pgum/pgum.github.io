@@ -1,10 +1,11 @@
 # --- General options --- #
 encoding: utf-8
-title: gumulka.net
+# Fallback when the root CNAME is missing or blank.
 url: https://gumulka.net
-url-pretty: gumulka.net
-url-source: https://github.com/pgum/pgum.github.io/tree/master/src
-port: 4000
+repository_url: https://github.com/pgum/pgum.github.io
+repository_branch: master
+slides_url: /notes/#slides
+rss_article_limit: 20
 
 description: the notepad of ideas
 # Image to show in the navigation bar - image must be a square (width = height)
@@ -137,7 +138,6 @@ defaults:
 # Exclude these files from production site
 exclude:
   - CHANGELOG.md
-  - CNAME
   - Dockerfile
   - Gemfile
   - Gemfile.lock

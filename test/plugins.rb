@@ -3,6 +3,7 @@ require "tmpdir"
 require "stringio"
 require "./src/_plugins/include_absolute"
 require "./src/_plugins/code_snippets"
+require "./src/_plugins/site_urls"
 
 Dir.mktmpdir do |source|
   config = Jekyll.configuration("config" => "src/_config.yml", "source" => source,
@@ -12,7 +13,7 @@ Dir.mktmpdir do |source|
   File.write("#{source}/code/sample.txt", "first\nsecond\nthird\n")
   File.write("#{source}/message.txt", "Hello {{ include.name }}")
   render = lambda do |markup|
-    Liquid::Template.parse(markup).render!({"site" => config}, registers: {site: site})
+    Liquid::Template.parse(markup).render!({"site" => site.config}, registers: {site: site})
   end
 
   ["message.txt", "'message.txt'"].each do |file|
@@ -22,7 +23,7 @@ Dir.mktmpdir do |source|
 
   snippet = render.call("{% code sample.txt cfrom=2 cto=3 noshell=true noout=true %}")
   abort "Wrong line range: #{snippet}" unless snippet.include?("\nsecond\nthird\n") && !snippet.include?("first")
-  abort "Missing source URL" unless snippet.include?("#{config['url-source']}/code/sample.txt")
+  abort "Missing source URL" unless snippet.include?("#{config['repository_url']}/tree/#{config['repository_branch']}/src/code/sample.txt")
   selected = render.call("{% code sample.txt clines='1,3' noheader=true noshell=true noout=true %}")
   abort "Wrong line selection" unless selected.include?("\nfirst\nthird\n") && !selected.include?("sample.txt")
 end

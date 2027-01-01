@@ -4,11 +4,11 @@ layout: reveal
 {% assign sections = content | deck_sections %}
 {% assign goals = page.objectives | default: page.key-points %}
 <header class="masthead">
-  {% include brand.html href='/notes/#slides' label='All presentations' %}
+  {% include brand.html href=site.slides_url label='All presentations' %}
   <span class="deck-title">{{ page.title | escape }}</span>
 </header>
 <button id="menu-toggle" popovertarget="slide-menu" aria-label="Slide menu" aria-keyshortcuts="M">
-  <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36">
+  <svg aria-hidden="true" viewBox="0 0 36 36">
     <path d="M3 6h30 M3 18h30 M3 30h30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
   </svg>
 </button>
@@ -18,19 +18,20 @@ layout: reveal
     <h1>{{ page.title | escape }}<span>.</span></h1>
     <p class="byline">{{ site.author.name }}</p>
   </section>
+  {% assign cover_and_agenda_count = 2 %}
+  {% assign first_content_index = cover_and_agenda_count %}
   {% if goals.size > 0 %}
+    {% assign first_content_index = first_content_index | plus: 1 %}
     <section class="slide">
       <h2>Objectives</h2>
       <ul>{% for goal in goals %}<li>{{ goal | escape }}</li>{% endfor %}</ul>
     </section>
   {% endif %}
-  {% assign offset = 2 %}
-  {% if goals.size > 0 %}{% assign offset = 3 %}{% endif %}
   <section class="slide agenda">
     <h2>Agenda</h2>
     <ol>
       {% for part in sections %}
-        <li><a href="#/{{ forloop.index0 | plus: offset }}">{{ part.heading | default: 'Discussion' | escape }}</a></li>
+        <li><a href="#/{{ forloop.index0 | plus: first_content_index }}">{{ part.heading | default: 'Discussion' | escape }}</a></li>
       {% endfor %}
     </ol>
   </section>
@@ -57,4 +58,4 @@ layout: reveal
     <p class="eyebrow">Q&amp;A time</p>
   </section>
 </div>
-<a class="back-to-slides" href="{{ '/notes/#slides' | relative_url }}">Back to Slides</a>
+<a class="back-to-slides" href="{{ site.slides_url | relative_url }}">Back to Slides</a>

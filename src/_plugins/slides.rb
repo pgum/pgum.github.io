@@ -1,6 +1,8 @@
 require "nokogiri"
 
 module SlideFilter
+  SPEAKER_NOTES_DELIMITER = "Note:"
+
   # Split Jekyll's rendered Markdown only at top-level rules. An example in
   # a code block or a nested list must not start a new slide.
   def deck_sections(html)
@@ -20,7 +22,7 @@ module SlideFilter
         sections << { "body" => +"", "notes" => +"", "heading" => nil }
         sections.last
       end
-      if node.name == "p" && node.text.strip == "Note:"
+      if node.name == "p" && node.text.strip == SPEAKER_NOTES_DELIMITER
         target = "notes"
         next
       end

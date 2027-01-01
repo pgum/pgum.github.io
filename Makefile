@@ -4,7 +4,8 @@
 
 export LOCAL_UID := $(shell id -u)
 export LOCAL_GID := $(shell id -g)
-export PORT ?= 4000
+include .env
+export PORT ?= $(DEFAULT_PORT)
 
 # Flatpak editors may only have access to Docker through the host.
 DOCKER := docker
@@ -14,7 +15,7 @@ DOCKER := flatpak-spawn --host --env=LOCAL_UID=$(LOCAL_UID) --env=LOCAL_GID=$(LO
 endif
 endif
 COMPOSE := $(DOCKER) compose
-RUN := $(COMPOSE) run --rm
+RUN := $(COMPOSE) run --rm $(if $(wildcard CNAME),-v ./CNAME:/site/CNAME:ro)
 JEKYLL := bundle exec jekyll
 QA := $(DOCKER) run --rm --network none -v "$(CURDIR)/_site:/site:ro" pgum-qa
 SITE := --source src --destination _site --disable-disk-cache
@@ -84,7 +85,7 @@ release: ## Run checks and tag the current commit locally
 	ruby scripts/release.rb
 
 help: ## Show available targets and options
-	@printf '%s\n' 'Usage: make <target> [PORT=4000]' ''
+	@printf '%s\n' 'Usage: make <target> [PORT=$(DEFAULT_PORT)]' ''
 	@awk -F ' ## ' '/^[a-z-]+:.* ## / { sub(/:.*/, "", $$1); printf "  %-17s %s\n", $$1, $$2 }' Makefile
 	@printf '%s\n' '' 'Preview at http://127.0.0.1:$(PORT)/' 'Example: make dev PORT=4100'
 	@printf '%s\n' 'Release: make release [patch|minor|major|X.Y.Z] (default: patch)'

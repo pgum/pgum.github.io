@@ -1,2 +1,6 @@
 {%- assign category = site.data.categories[include.key] -%}
-<i class="fa-solid {{ category.icon }} fa-fw" aria-hidden="true"></i> {{ category.label | escape }}
+{%- if category -%}
+  <i class="fa-solid {{ category.icon }} fa-fw" aria-hidden="true"></i> {{ category.label | escape }}
+{%- else -%}
+  {{ include.key | escape }}
+{%- endif -%}

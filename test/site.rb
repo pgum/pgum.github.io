@@ -2,9 +2,18 @@ require "json"
 require "nokogiri"
 require "time"
 require "uri"
+require "yaml"
 
-origin = "https://gumulka.net"
+require "./src/_lib/site_domain"
+
+RSS_ARTICLE_LIMIT = YAML.safe_load_file("src/_config.yml").fetch("rss_article_limit")
+LEGACY_DEVOPS_PATH = "/devops/"
+
+host = SiteDomain.host
+origin = "https://#{host}"
 manifest = JSON.parse(File.read("_site/assets/site.webmanifest"))
+abort "Wrong published domain" unless File.read("_site/CNAME").strip == host
+abort "Wrong manifest domain" unless manifest.values_at("name", "short_name") == [host, host]
 manifest.fetch("icons").each do |icon|
   path = File.join("_site/assets", icon.fetch("src"))
   size = File.binread(path, 8, 16).unpack("NN").join("x")
@@ -20,7 +29,7 @@ Dir["_site/**/index.html", "_site/404.html"].each do |file|
   pages[path] = doc
 end
 
-abort "Unexpected DevOps route" if pages.keys.any? { |path| path.start_with?("/devops/") }
+abort "Unexpected DevOps route" if pages.keys.any? { |path| path.start_with?(LEGACY_DEVOPS_PATH) }
 articles = pages.select { |path, _| path.match?(%r{^/notes/[^/]+/$}) }
 articles.each do |path, doc|
   abort "Missing article layout: #{path}" unless doc.at_css("article .prose") && doc.at_css('link[href="/assets/css/article.css"]')
@@ -31,9 +40,11 @@ puts "Checked #{articles.size} article layouts"
 
 abort "Unexpected Tags page" if pages.key?("/tags/")
 tags = pages.fetch("/notes/").css("#note-tag option").map { |option| option["value"] }.reject(&:empty?)
-categories = pages.fetch("/notes/").css(".library-entry").map { |card| card["data-category"] }
+registered = YAML.safe_load_file("src/_data/categories.yml").keys
+used = pages.fetch("/notes/").css(".library-entry").map { |card| card["data-category"] }
+categories = registered & used
 filters = pages.fetch("/notes/").css(".note-filters a[href] i").map { |icon| icon.parent["href"].delete_prefix("#") }
-abort "Check category icons and filters" unless categories.uniq.sort == filters.sort
+abort "Check category icons and filters" unless categories.sort == filters.sort
 listed = pages.fetch("/notes/").css(".library-entry h2 a").map { |a| a["href"] }
 decks = pages.keys.grep(%r{^/slides/[^/]+/$})
 abort "Notes must list each article and deck once" unless listed.sort == (articles.keys + decks).sort
@@ -43,7 +54,7 @@ pages.each do |path, doc|
     href = node["href"] || node["src"]
     next if href.match?(%r{\A(?:[a-z][a-z0-9+.-]*:|//)}i) && !href.start_with?(origin + "/")
     url = URI.join(origin + path, href)
-    next unless url.host == "gumulka.net"
+    next unless url.host == host
     target = URI::DEFAULT_PARSER.unescape(url.path)
     target += "/" if pages.key?(target + "/")
     abort "#{path}: missing #{href}" unless File.exist?("_site#{target}")
@@ -75,7 +86,7 @@ pages.each do |path, doc|
   end
   abort "Description mismatch: #{path}" unless meta.call("description") == meta.call("og:description")
   image = URI(meta.call("og:image"))
-  abort "Invalid preview: #{path}" unless image.scheme == "https" && (image.host != URI(origin).host || File.file?("_site#{image.path}"))
+  abort "Invalid preview: #{path}" unless image.scheme == "https" && (image.host != host || File.file?("_site#{image.path}"))
   next unless path == "/" || articles.key?(path)
 
   graph = JSON.parse(doc.at_css('script[type="application/ld+json"]').text).fetch("@graph")
@@ -94,7 +105,7 @@ abort "Incorrect RSS home" unless channel.at_xpath("link").text == origin + "/"
 abort "Incorrect RSS self link" unless channel.at_xpath("atom:link", "atom" => "http://www.w3.org/2005/Atom")["href"] == origin + "/feed.xml"
 items = channel.xpath("item")
 links = items.map { |item| item.at_xpath("link").text }
-abort "Wrong RSS coverage" unless links.uniq.size == [articles.size, 20].min && links.uniq == links
+abort "Wrong RSS coverage" unless links.uniq.size == [articles.size, RSS_ARTICLE_LIMIT].min && links.uniq == links
 items.each do |item|
   url = item.at_xpath("link").text
   article = articles[url.delete_prefix(origin)]
