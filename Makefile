@@ -1,6 +1,6 @@
 # Builds and previews share _site. Keep targets sequential even under -j.
 .NOTPARALLEL:
-.PHONY: all setup build dev run prod tests-site tests-plugins tests-browser resume-print qa-image lighthouse check release help
+.PHONY: all clean setup build dev run prod tests-site tests-plugins tests-browser resume-print qa-image lighthouse check release help
 
 export LOCAL_UID := $(shell id -u)
 export LOCAL_GID := $(shell id -g)
@@ -21,6 +21,9 @@ QA := $(DOCKER) run --rm --network none -v "$(CURDIR)/_site:/site:ro" pgum-qa
 SITE := --source src --destination _site --disable-disk-cache
 
 all: build ## Build the production site (default)
+
+clean: ## Remove the generated site and local Jekyll and Sass caches
+	rm -rf _site .jekyll-cache .sass-cache
 
 setup: ## Prepare the output directory and build the Docker image
 	mkdir -p _site
